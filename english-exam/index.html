@@ -391,7 +391,7 @@ function makePlayer(sec, opts = {}) {
   const fill = s => { if (!s) return; s.innerHTML = voices.list.map(v => `<option>${esc(v.name)}</option>`).join(''); };
   const va = $('.va', el), vb = $('.vb', el);
   const syncV = () => { fill(va); fill(vb); if (va && voices.a) va.value = voices.a.name; if (vb && voices.b) vb.value = voices.b.name; };
-  syncV(); setTimeout(syncV, 800);
+  syncV(); [400, 1200, 2500, 5000].forEach(t => setTimeout(() => { if (va && !va.options.length) { loadVoices(); syncV(); } }, t));
   [va, vb].forEach(s => s && s.addEventListener('change', () => { voices.a = voices.list.find(v => v.name === va.value) || voices.a; voices.b = voices.list.find(v => v.name === vb.value) || voices.b; save('voices', { a: voices.a && voices.a.name, b: voices.b && voices.b.name }); }));
   let idx = 0, playing = false, used = false;
   const wave = $('.wave', el);
