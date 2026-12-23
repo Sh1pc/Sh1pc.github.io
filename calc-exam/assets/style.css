@@ -267,11 +267,12 @@ details.sol[open] summary::after{transform:rotate(225deg) translateY(-2px)}
   body{font-size:17px}
   .home .hero{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:min(118vw,560px)}
   .hero-bg,.hero-cut{height:min(118vw,560px);object-position:70% 60%}
-  .home .hero::after{content:"";position:absolute;left:0;right:0;top:calc(min(118vw,560px) - 90px);height:90px;background:linear-gradient(transparent,#022c7c);z-index:3}
+  .home .hero::after{content:"";position:absolute;left:0;right:0;top:calc(min(118vw,560px) - 170px);height:180px;background:linear-gradient(rgba(2,44,124,0),#022c7c 94%);z-index:3}
+  .hero-bg,.hero-cut,.hero-title{transform:none!important}
   .hero-title{top:calc(min(118vw,560px) * .3);font-size:clamp(60px,20vw,190px)}
   .hero-meta,.hero-count{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:none;padding:0 16px;text-align:left}
-  .hero-meta{padding-bottom:28px}
-  .hero-count{order:-1;padding-bottom:14px}
+  .hero-count{order:1;padding-bottom:26px;margin-top:-8px}
+  .hero-meta{padding-bottom:18px}
   .hero-count b{display:inline;font-size:30px;margin-left:8px}
   .strip{grid-template-columns:repeat(2,1fr)}
   .strip div{border-bottom:1px solid rgba(255,255,255,.1)}
