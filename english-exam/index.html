@@ -523,7 +523,7 @@ function animLine(t) {
   const c = t.chart;
   return canvasFig('График рисуется — фразы появляются', 300, (g, w, h, p, cap) => {
     g.clearRect(0, 0, w, h);
-    const L = 46, R = w - 16, T = 14, B = h - 30;
+    const L = 46, R = w - 16, T = 40, B = h - 30;
     g.strokeStyle = 'rgba(255,255,255,.15)'; g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '12px Manrope'; g.lineWidth = 1;
     for (let y = 0; y <= c.ymax; y += 60) { const yy = B - (B - T) * y / c.ymax; g.beginPath(); g.moveTo(L, yy); g.lineTo(R, yy); g.stroke(); g.fillText(y, 8, yy + 4); }
     const xs = c.x.map((_, i) => L + (R - L) * i / (c.x.length - 1));
@@ -534,7 +534,7 @@ function animLine(t) {
       for (let i = 0; i <= Math.min(seg, c.x.length - 1); i++) { const y = B - (B - T) * s.v[i] / c.ymax; i ? g.lineTo(xs[i], y) : g.moveTo(xs[i], y); }
       const fi = Math.floor(seg); if (fi < c.x.length - 1) { const fr = seg - fi; const y0 = s.v[fi], y1 = s.v[fi + 1]; g.lineTo(xs[fi] + (xs[fi + 1] - xs[fi]) * fr, B - (B - T) * (y0 + (y1 - y0) * fr) / c.ymax); }
       g.stroke();
-      g.fillStyle = COLS[si]; g.fillText(s.name, R - 120, T + 14 + si * 16);
+      g.fillStyle = COLS[si]; g.fillRect(L + si * 130, 10, 10, 10); g.fillText(s.name, L + 14 + si * 130, 19);
     });
     const shown = t.anim.filter(a => a.i <= seg + 0.001);
     shown.forEach(a => { const x = xs[a.i], y = B - (B - T) * c.series[a.s].v[a.i] / c.ymax; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); });
