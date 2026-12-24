@@ -168,43 +168,7 @@
     toast.t = setTimeout(() => { $('toast').textContent = ''; }, ms);
   };
 
-  let ac = null;
-  let master = null;
-  let hum = null;
-  let loud = true;
-  const wake = () => {
-    if (!loud || ac) { ac?.resume?.(); return; }
-    const A = window.AudioContext || window.webkitAudioContext;
-    if (!A) return;
-    ac = new A();
-    master = ac.createGain();
-    master.gain.value = .5;
-    master.connect(ac.destination);
-    const o = ac.createOscillator();
-    const f = ac.createBiquadFilter();
-    hum = ac.createGain();
-    o.type = 'sawtooth';
-    o.frequency.value = 100;
-    f.type = 'bandpass';
-    f.frequency.value = 300;
-    f.Q.value = 2;
-    hum.gain.value = 0;
-    o.connect(f).connect(hum).connect(master);
-    o.start();
-  };
-  const tone = (freq, at, len, type = 'square', vol = .12) => {
-    if (!ac || !loud) return;
-    const o = ac.createOscillator();
-    const v = ac.createGain();
-    const t = ac.currentTime + at;
-    o.type = type;
-    o.frequency.setValueAtTime(freq, t);
-    v.gain.setValueAtTime(vol, t);
-    v.gain.exponentialRampToValueAtTime(.001, t + len);
-    o.connect(v).connect(master);
-    o.start(t);
-    o.stop(t + len);
-  };
+  const { tone, wake, humTo } = window.bentaSound;
   const tune = {
     step: () => tone(70 + rnd(20), 0, .07, 'triangle', .25),
     pipe: () => [392, 523, 659].forEach((f, i) => tone(f, i * .08, .16)),
@@ -213,7 +177,6 @@
     win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .12, .22)),
     lose: () => [294, 277, 262, 196].forEach((f, i) => tone(f, i * .22, .35, 'triangle', .25)),
   };
-  const humTo = (v) => { if (hum && ac) hum.gain.setTargetAtTime(v, ac.currentTime, .15); };
 
   const keys = {};
   const mark = (v) => ({ KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyA: 'sl', KeyD: 'sr', KeyQ: 'sl', KeyE: 'sr' }[v]);
@@ -508,13 +471,9 @@
   $('start').addEventListener('click', () => { if (G.mode === 'pause') resume(); else if (G.ready) begin(); });
   $('pause').addEventListener('click', () => { if (G.mode === 'play') stop('pause'); else if (G.mode === 'pause') resume(); });
   const mute = () => {
-    loud = !loud;
-    $('sound').textContent = loud ? 'Звук: вкл' : 'Звук: выкл';
-    $('sound').setAttribute('aria-pressed', loud);
-    if (!loud) ac?.suspend?.();
-    else if (G.mode === 'play') { wake(); humTo(.05); }
+    if (window.bentaSound.toggle() && G.mode === 'play') humTo(.05);
   };
-  $('sound').addEventListener('click', mute);
+  window.bentaSound.bind($('sound'));
   addEventListener('keydown', (e) => {
     if (G.mode === 'pause' && e.code === 'Escape') { e.preventDefault(); return resume(); }
     if (G.mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;

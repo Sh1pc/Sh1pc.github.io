@@ -24,7 +24,7 @@
     const cur = sections.find((s) => s.id === id) || (id ? $('backrooms') : sections[0]);
     sections.forEach((s) => s.classList.toggle('on', s === cur));
     document.querySelectorAll('.bar a').forEach((a) => {
-      if (a.hash === '#' + cur.id) a.setAttribute('aria-current', 'page');
+      if (a.hash === '#' + (cur.dataset.nav || cur.id)) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     document.title = cur.id === 'home' ? 'BentaVpn' : cur.dataset.title + ' | BentaVpn';

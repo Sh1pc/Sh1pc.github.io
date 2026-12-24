@@ -8,13 +8,13 @@
 <meta name="description" content="BentaVpn: зашифрованный тоннель между вашим устройством и сервером.">
 <meta name="theme-color" content="#c0c0c0">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#content">Сразу к тексту</a>
 <div class="page">
 <nav class="bar" aria-label="Разделы">
-<a href="#home"><img src="img/b-home.gif" width="134" height="44" alt="Главная"></a><a href="#how"><img src="img/b-how.gif" width="134" height="44" alt="Как работает"></a><a href="#price"><img src="img/b-price.gif" width="134" height="44" alt="Тарифы"></a><a href="#get"><img src="img/b-get.gif" width="134" height="44" alt="Скачать"></a><a href="#faq"><img src="img/b-faq.gif" width="134" height="44" alt="Вопросы"></a><a href="#contact"><img src="img/b-mail.gif" width="134" height="44" alt="Связь"></a>
+<a href="#home"><img src="img/b-home.gif" width="122" height="44" alt="Главная"></a><a href="#how"><img src="img/b-how.gif" width="122" height="44" alt="Как работает"></a><a href="#price"><img src="img/b-price.gif" width="122" height="44" alt="Тарифы"></a><a href="#get"><img src="img/b-get.gif" width="122" height="44" alt="Скачать"></a><a href="#faq"><img src="img/b-faq.gif" width="122" height="44" alt="Вопросы"></a><a href="#contact"><img src="img/b-mail.gif" width="122" height="44" alt="Связь"></a><a class="wide" href="#games"><picture><source media="(max-width: 620px)" srcset="img/b-games-wide.gif" width="372" height="44"><img src="img/b-games.gif" width="122" height="44" alt="Игры"></picture></a>
 </nav>
 <main id="content" tabindex="-1">
 
@@ -37,6 +37,8 @@
 
 <p class="lead">BentaVpn прокладывает зашифрованный тоннель между вашим устройством и сервером. Всё, что вы отправляете, едет внутри. Хозяин чужого Wi-Fi видит только трубу.</p>
 
+<h2 class="hallname"><a href="#games">Игровой зал</a> <img src="img/new.gif" width="34" height="15" alt="Новое!"></h2>
+<div class="hall" id="hall"><a href="#backrooms"><img src="img/t-backrooms.gif" width="160" height="112" alt=""><span>Бэкрумс</span></a><a href="#mines"><img src="img/t-mines.gif" width="160" height="112" alt=""><span>Сапёр Wi-Fi</span></a><a href="#pipes"><img src="img/t-pipes.gif" width="160" height="112" alt=""><span>Трубопровод</span></a><a href="#cabbage"><img src="img/t-cabbage.gif" width="160" height="112" alt=""><span>Патрик против капусты</span></a><a href="#snake"><img src="img/t-snake.gif" width="160" height="112" alt=""><span>Змейка-труба</span></a></div>
 <div class="pipe" role="separator"></div>
 
 <div class="cols">
@@ -47,6 +49,8 @@
 <dd>Одна таблица, без мелкого шрифта.</dd>
 <dt><a href="#get">Скачать</a></dt>
 <dd>Программы для компьютера и телефона. Раздел строится.</dd>
+<dt><a href="#games">Игры</a></dt>
+<dd>Пять штук, все прямо на странице. Рекорды хранятся только у вас.</dd>
 <dt><a href="#faq">Вопросы</a></dt>
 <dd>Что VPN скрывает, чего <em>не</em> скрывает и почему иногда медленнее.</dd>
 <dt><a href="#contact">Связь</a></dt>
@@ -157,7 +161,19 @@
 <p><button type="button" id="copy">Скопировать код</button> <span id="copied" role="status"></span></p>
 </section>
 
-<section id="backrooms" data-title="Бэкрумс">
+<section id="games" data-title="Игры">
+<header class="top"><img src="img/joy.gif" width="200" height="200" alt=""><h1>Игровой зал</h1></header>
+<p class="lead">Жетоны не нужны. Рекорды остаются в вашем браузере.</p>
+<ul class="games">
+<li><a class="thumb" href="#backrooms" tabindex="-1" aria-hidden="true"><img src="img/t-backrooms.gif" width="160" height="112" alt=""></a><div><h2><a href="#backrooms">Бэкрумс</a></h2><p>Жёлтый лабиринт от первого лица. Найди трубы и вылезай.</p><p class="best" data-best="backrooms"></p></div></li>
+<li><a class="thumb" href="#mines" tabindex="-1" aria-hidden="true"><img src="img/t-mines.gif" width="160" height="112" alt=""></a><div><h2><a href="#mines">Сапёр Wi-Fi</a></h2><p>Под клетками прячутся открытые сети. Не наступи.</p><p class="best" data-best="mines"></p></div></li>
+<li><a class="thumb" href="#pipes" tabindex="-1" aria-hidden="true"><img src="img/t-pipes.gif" width="160" height="112" alt=""></a><div><h2><a href="#pipes">Трубопровод</a></h2><p>Поверни трубы, пока письмо не поехало.</p><p class="best" data-best="pipes"></p></div></li>
+<li><a class="thumb" href="#cabbage" tabindex="-1" aria-hidden="true"><img src="img/t-cabbage.gif" width="160" height="112" alt=""></a><div><h2><a href="#cabbage">Патрик против капусты</a></h2><p>Минута под капустопадом. Патрик её не хочет.</p><p class="best" data-best="cabbage"></p></div></li>
+<li><a class="thumb" href="#snake" tabindex="-1" aria-hidden="true"><img src="img/t-snake.gif" width="160" height="112" alt=""></a><div><h2><a href="#snake">Змейка-труба</a></h2><p>Труба ест письма и растёт. Хвост не кусать.</p><p class="best" data-best="snake"></p></div></li>
+</ul>
+</section>
+
+<section id="backrooms" data-nav="games" data-title="Бэкрумс">
 <h1 class="only">Вы свернули не туда</h1>
 <p class="lead">Это бэкрумс. Соберите три куска трубы, найдите тоннель и вылезайте.</p>
 <div class="applet game" id="game">
@@ -178,13 +194,41 @@
 <div class="ways"><button type="button" id="pause" disabled>Пауза</button><button type="button" id="sound" aria-pressed="true">Звук: вкл</button><a class="btn" href="#home">Выйти на сайт</a></div>
 </div>
 </div>
-<p id="best" class="moral"></p>
+<p class="moral"><a href="#games">Все игры</a>. <span id="best"></span></p>
+</section>
+
+<section id="mines" data-nav="games" data-title="Сапёр Wi-Fi">
+<h1 class="only">Сапёр Wi-Fi</h1>
+<p class="lead">Откройте все безопасные клетки. Цифра говорит, сколько открытых сетей рядом.</p>
+<div class="applet game" data-game="mines"></div>
+<p class="moral"><a href="#games">Все игры</a>. <span data-best="mines"></span></p>
+</section>
+
+<section id="pipes" data-nav="games" data-title="Трубопровод">
+<h1 class="only">Трубопровод</h1>
+<p class="lead">Поверните трубы так, чтобы письмо доехало слева до сайта справа.</p>
+<div class="applet game" data-game="pipes"></div>
+<p class="moral"><a href="#games">Все игры</a>. <span data-best="pipes"></span></p>
+</section>
+
+<section id="cabbage" data-nav="games" data-title="Патрик против капусты">
+<h1 class="only">Патрик против капусты</h1>
+<p class="lead">Уводите Патрика от капусты одну минуту. Кусок трубы лечит.</p>
+<div class="applet game" data-game="cabbage"></div>
+<p class="moral"><a href="#games">Все игры</a>. <span data-best="cabbage"></span></p>
+</section>
+
+<section id="snake" data-nav="games" data-title="Змейка-труба">
+<h1 class="only">Змейка-труба</h1>
+<p class="lead">Соберите двадцать писем. Стены, хвост и сосед кусаются.</p>
+<div class="applet game" data-game="snake"></div>
+<p class="moral"><a href="#games">Все игры</a>. <span data-best="snake"></span></p>
 </section>
 
 </main>
 <footer>
 <div class="pipe" role="separator"></div>
-<p class="foot">[ <a href="#home">Главная</a> | <a href="#how">Как работает</a> | <a href="#price">Тарифы</a> | <a href="#get">Скачать</a> | <a href="#faq">Вопросы</a> | <a href="#contact">Связь</a> ]</p>
+<p class="foot">[ <a href="#home">Главная</a> | <a href="#how">Как работает</a> | <a href="#price">Тарифы</a> | <a href="#get">Скачать</a> | <a href="#faq">Вопросы</a> | <a href="#contact">Связь</a> | <a href="#games">Игры</a> ]</p>
 <div class="end">
 <address>© 2026 BentaVpn<br>Страница изменена <span id="opened"></span><br><button type="button" class="link" id="noimg" aria-pressed="false">Показать без картинок</button></address>
 <p class="badges"><a href="#home" id="back96"><img class="px" src="img/1996.gif" width="88" height="31" alt="Верните 1996"></a> <img class="px" src="img/banner.gif" width="88" height="31" alt="BentaVpn"> <img class="px" src="img/any.gif" width="88" height="31" alt="Смотрите в любом браузере"></p>
@@ -192,8 +236,10 @@
 </footer>
 </div>
 <div class="status" id="status" aria-hidden="true"><span id="msgline">Готово</span><span class="lamp"></span></div>
-<script src="config.js?v=4"></script>
-<script src="app.js?v=4"></script>
-<script src="game.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script src="sound.js?v=5"></script>
+<script src="game.js?v=5"></script>
+<script src="arcade.js?v=5"></script>
 </body>
 </html>

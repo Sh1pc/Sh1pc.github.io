@@ -16,8 +16,8 @@ main:focus{outline:0}
 .skip:focus{left:8px;top:8px}
 .page{width:min(100%,924px);margin:18px auto 46px;background:var(--grey);border:4px outset #eee;padding:14px 18px 20px}
 .bar{display:flex;gap:2px;justify-content:center;background:#808080;border:2px inset #ddd;padding:2px}
-.bar a{flex:0 1 142px;line-height:0;text-align:center}
-.bar img{width:134px;height:44px;flex:none}
+.bar a{flex:0 1 122px;min-width:0;line-height:0;text-align:center}
+.bar img{width:100%;max-width:122px;height:auto}
 .bar a:active img{transform:translate(1px,1px)}
 .bar a[aria-current] img{filter:invert(1) hue-rotate(180deg)}
 .bar a:focus-visible{outline:3px solid #ff0;outline-offset:-2px}
@@ -121,7 +121,7 @@ address{font-size:17px}
 .heard{grid-column:1/-1;margin:4px 0 0;font-size:20px}
 .heard b{font-style:italic}
 .badges a{display:inline-block;padding:7px 0}
-.game{max-width:min(880px,calc((100vh - 110px)*1.416));margin-inline:auto}
+.game{max-width:min(880px,calc((100vh - 110px)*var(--ar,1.416)));margin-inline:auto}
 .screen{position:relative}
 .game canvas{background:#000;touch-action:pan-y;cursor:crosshair}
 .game canvas:focus-visible{outline:3px solid #ff0;outline-offset:-3px}
@@ -132,20 +132,39 @@ address{font-size:17px}
 .cover p{font-size:clamp(15px,2.4vw,21px);line-height:1.25}
 .cover .keys{font-size:clamp(13px,1.9vw,16px)}
 .cover button{font-size:19px;padding:9px 30px}
-.toast{position:absolute;left:50%;top:5%;transform:translateX(-50%);margin:0;background:#000060;color:#0ff;border:2px solid #5a6ed2;padding:4px 12px;font:700 clamp(13px,2vw,17px)/1.25 Arial,Helvetica,sans-serif;text-align:center;width:max-content;max-width:92%}
+.toast{pointer-events:none;position:absolute;left:50%;top:5%;transform:translateX(-50%);margin:0;background:#000060;color:#0ff;border:2px solid #5a6ed2;padding:4px 12px;font:700 clamp(13px,2vw,17px)/1.25 Arial,Helvetica,sans-serif;text-align:center;width:max-content;max-width:92%}
 .toast:empty{display:none}
 .game .panel{align-items:center}
 .pad{display:flex;gap:5px}
 .pad button{width:58px;height:52px;padding:0;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .btn{display:inline-flex;align-items:center;font:700 15px/1.2 Arial,Helvetica,sans-serif;color:#000!important;background:var(--grey);border:3px outset #f4f4f4;padding:8px 14px;min-height:44px;text-decoration:none}
 .ways{display:flex;flex-wrap:wrap;gap:6px}
+.hallname{margin:14px 0 8px}
+.hall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.hall a{display:block;border:3px outset #eee;padding:4px;text-align:center;font-weight:700;font-size:17px;line-height:1.15}
+.hall a:active{border-style:inset}
+.hall img{width:100%;border:2px inset #ddd;margin-bottom:5px}
+.games{list-style:none;margin:16px 0;padding:0;display:grid;gap:12px;max-width:820px}
+.games li{display:flex;gap:16px;align-items:center;border:3px outset #eee;padding:8px}
+.games h2{margin:0 0 4px}
+.games p{margin:0}
+.games .best{font-style:italic;font-size:17px}
+.thumb{flex:none}
+.thumb img{width:200px;border:2px inset #ddd}
+.game canvas.flat{cursor:pointer;touch-action:manipulation}
+.game canvas.swipe{touch-action:none}
+.pad .txt{width:auto;padding:0 16px;font-size:15px}
+.pad [aria-pressed=true]{border-style:inset;background:#ff0}
 @media(hover:hover) and (min-width:900px){.status{display:flex}}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:22px}.orbs{columns:1}}
 @media(max-width:620px){
 body{font-size:18px;background-image:none;background-color:var(--grey)}
 .page{border:0;margin:0;padding:6px 10px 24px}
 .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.bar img{width:100%;height:auto}
+.bar img{max-width:none}
+.bar .wide{grid-column:1/-1}
+.hall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.hall a{flex:0 0 44%;scroll-snap-align:start}
+.games li{gap:10px;align-items:flex-start;padding:6px}.thumb img{width:112px}.games h2{font-size:21px}.games p{font-size:16px}
 .lead{font-size:20px}
 .map{margin-inline:-6px;width:auto}
 .z1,.z2,.z3{top:46%;height:27%}.z4,.z5{top:74%;height:23%}
