@@ -130,6 +130,8 @@ address{font-size:17px}
 .cover>*{position:relative;margin:0;max-width:30em}
 .cover h2{font-size:clamp(30px,8vw,74px);line-height:1;color:#ffd800;text-shadow:3px 3px #a00000}
 .cover p{font-size:clamp(15px,2.4vw,21px);line-height:1.25}
+.cover .warn{border:2px solid #ffd800;background:#300;color:#fff;padding:5px 12px;font-size:clamp(14px,2vw,18px)}
+.cover [hidden]{display:none}
 .cover .keys{font-size:clamp(13px,1.9vw,16px)}
 .cover button{font-size:19px;padding:9px 30px}
 .toast{pointer-events:none;position:absolute;left:50%;top:5%;transform:translateX(-50%);margin:0;background:#000060;color:#0ff;border:2px solid #5a6ed2;padding:4px 12px;font:700 clamp(13px,2vw,17px)/1.25 Arial,Helvetica,sans-serif;text-align:center;width:max-content;max-width:92%}
@@ -176,7 +178,7 @@ body{font-size:18px;background-image:none;background-color:var(--grey)}
 .applet{padding:5px}
 .pad{width:100%}.pad button{flex:1;height:60px}.ways button,.ways .btn{padding:8px 11px;font-size:14px}
 .game{max-width:none}
-.cover{gap:5px;padding:6px 8px}.cover button{font-size:16px;padding:6px 24px;min-height:40px}.cover p{font-size:14px}.cover .keys{display:none}
+.cover{gap:5px;padding:6px 8px}.cover button{font-size:16px;padding:6px 24px;min-height:40px}.cover p{font-size:14px}.cover .warn{font-size:13px;padding:3px 6px}.cover .keys{display:none}
 .lab{grid-template-columns:minmax(0,1fr)}
 .work{gap:10px}.work img,.work.cat img{width:112px;height:112px}.work p{font-size:17px;margin:8px 8px 8px 0}.work strong{font-size:22px}
 }

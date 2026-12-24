@@ -8,7 +8,7 @@
 <meta name="description" content="BentaVpn: зашифрованный тоннель между вашим устройством и сервером.">
 <meta name="theme-color" content="#c0c0c0">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#content">Сразу к тексту</a>
@@ -165,7 +165,7 @@
 <header class="top"><img src="img/joy.gif" width="200" height="200" alt=""><h1>Игровой зал</h1></header>
 <p class="lead">Жетоны не нужны. Рекорды остаются в вашем браузере.</p>
 <ul class="games">
-<li><a class="thumb" href="#backrooms" tabindex="-1" aria-hidden="true"><img src="img/t-backrooms.gif" width="160" height="112" alt=""></a><div><h2><a href="#backrooms">Бэкрумс</a></h2><p>Жёлтый лабиринт от первого лица. Найди трубы и вылезай.</p><p class="best" data-best="backrooms"></p></div></li>
+<li><a class="thumb" href="#backrooms" tabindex="-1" aria-hidden="true"><img src="img/t-backrooms.gif" width="160" height="112" alt=""></a><div><h2><a href="#backrooms">Бэкрумс</a></h2><p>Тёмный лабиринт от первого лица. <b>Страшно:</b> скримеры и громкий звук.</p><p class="best" data-best="backrooms"></p></div></li>
 <li><a class="thumb" href="#mines" tabindex="-1" aria-hidden="true"><img src="img/t-mines.gif" width="160" height="112" alt=""></a><div><h2><a href="#mines">Сапёр Wi-Fi</a></h2><p>Под клетками прячутся открытые сети. Не наступи.</p><p class="best" data-best="mines"></p></div></li>
 <li><a class="thumb" href="#pipes" tabindex="-1" aria-hidden="true"><img src="img/t-pipes.gif" width="160" height="112" alt=""></a><div><h2><a href="#pipes">Трубопровод</a></h2><p>Поверни трубы, пока письмо не поехало.</p><p class="best" data-best="pipes"></p></div></li>
 <li><a class="thumb" href="#cabbage" tabindex="-1" aria-hidden="true"><img src="img/t-cabbage.gif" width="160" height="112" alt=""></a><div><h2><a href="#cabbage">Патрик против капусты</a></h2><p>Минута под капустопадом. Патрик её не хочет.</p><p class="best" data-best="cabbage"></p></div></li>
@@ -182,7 +182,8 @@
 <p class="toast" id="toast" role="status"></p>
 <div class="cover" id="cover">
 <h2 id="cTitle">БЭКРУМС</h2>
-<p id="cText">Лампа садится, капуста её подзаряжает. Сосед по Wi-Fi подглядывает и ворует заряд.</p>
+<p id="cText">Собери три куска трубы и найди тоннель. Сосед ищет тебя.</p>
+<p class="warn" id="warn"><b>Осторожно, страшно.</b> Скримеры, темнота и резкий громкий звук. Звук выключается кнопкой под игрой.</p>
 <button type="button" id="start">Играть</button>
 <p class="keys">Стрелки или WASD. На телефоне кнопки ниже.</p>
 </div>
@@ -236,10 +237,10 @@
 </footer>
 </div>
 <div class="status" id="status" aria-hidden="true"><span id="msgline">Готово</span><span class="lamp"></span></div>
-<script src="config.js?v=5"></script>
-<script src="app.js?v=5"></script>
-<script src="sound.js?v=5"></script>
-<script src="game.js?v=5"></script>
-<script src="arcade.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="sound.js?v=6"></script>
+<script src="game.js?v=6"></script>
+<script src="arcade.js?v=6"></script>
 </body>
 </html>
