@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>BentaVpn</title>
+<meta name="claude:search" content="Сайт VPN-сервиса BentaVpn в стиле веба 1994-1997 годов: серый фон, синие ссылки, объёмная картинка-меню, живая схема тоннеля и проба шифра. Цены и загрузки пока не заполнены.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BentaVpn: зашифрованный тоннель между вашим устройством и сервером.">
+<meta name="theme-color" content="#c0c0c0">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Сразу к тексту</a>
+<div class="page">
+<nav class="bar" aria-label="Разделы">
+<a href="#home"><img src="img/b-home.gif" width="134" height="44" alt="Главная"></a><a href="#how"><img src="img/b-how.gif" width="134" height="44" alt="Как работает"></a><a href="#price"><img src="img/b-price.gif" width="134" height="44" alt="Тарифы"></a><a href="#get"><img src="img/b-get.gif" width="134" height="44" alt="Скачать"></a><a href="#faq"><img src="img/b-faq.gif" width="134" height="44" alt="Вопросы"></a><a href="#contact"><img src="img/b-mail.gif" width="134" height="44" alt="Связь"></a>
+</nav>
+<main id="content" tabindex="-1">
+
+<section id="home" data-title="BentaVpn">
+<h1>Добро пожаловать на сервер BentaVpn!</h1>
+<div class="map" id="map">
+<picture>
+<source media="(max-width: 620px) and (prefers-reduced-motion: reduce)" srcset="img/tall-still.gif" width="400" height="500">
+<source media="(max-width: 620px)" srcset="img/tall.gif" width="400" height="500">
+<source media="(prefers-reduced-motion: reduce)" srcset="img/hero-still.gif">
+<img src="img/hero.gif" width="880" height="480" alt="Буква B из жёлтой трубы и надпись BentaVpn над шахматным полом. Внизу замок, монеты, компьютер, вопросительный знак и письмо.">
+</picture>
+<a class="z z1" href="#how" aria-label="Как это работает"></a>
+<a class="z z2" href="#price" aria-label="Тарифы"></a>
+<a class="z z3" href="#get" aria-label="Скачать"></a>
+<a class="z z4" href="#faq" aria-label="Вопросы"></a>
+<a class="z z5" href="#contact" aria-label="Связь"></a>
+</div>
+<p class="under">Если картинка не загрузилась, есть и <a href="#menu" data-jump="menu">текстовое меню</a>. <a href="#home" id="modem" role="button">Загрузить её как по модему</a></p>
+
+<p class="lead">BentaVpn прокладывает зашифрованный тоннель между вашим устройством и сервером. Всё, что вы отправляете, едет внутри. Хозяин чужого Wi-Fi видит только трубу.</p>
+
+<div class="pipe" role="separator"></div>
+
+<div class="cols">
+<dl class="dir" id="menu">
+<dt><a href="#how">Как это работает</a> <img src="img/new.gif" width="34" height="15" alt="Новое!"></dt>
+<dd>Живая схема: что видно по дороге <a href="#how">с тоннелем и без него</a>. Там же можно <a href="#how" data-jump="cipher">зашифровать своё письмо</a> прямо в браузере.</dd>
+<dt><a href="#price">Тарифы</a></dt>
+<dd>Одна таблица, без мелкого шрифта.</dd>
+<dt><a href="#get">Скачать</a></dt>
+<dd>Программы для компьютера и телефона. Раздел строится.</dd>
+<dt><a href="#faq">Вопросы</a></dt>
+<dd>Что VPN скрывает, чего <em>не</em> скрывает и почему иногда медленнее.</dd>
+<dt><a href="#contact">Связь</a></dt>
+<dd>Куда писать и <a href="#contact" data-jump="banner">наша кнопка</a> 88 на 31 для вашей страницы.</dd>
+</dl>
+<div class="side">
+<table class="box"><caption>Что нового</caption><tbody id="news"></tbody></table>
+<div class="counter"><span id="count" aria-hidden="true"></span><p id="countText">Столько раз вы открывали эту страницу. Чужих визитов мы не считаем.</p></div>
+</div>
+</div>
+</section>
+
+<section id="how" data-title="Как это работает">
+<header class="top"><img src="img/lock.gif" width="200" height="200" alt=""><h1>Как это работает</h1></header>
+<p class="lead">Обычно письма в сети едут на виду. VPN кладёт их в трубу, и открыть её могут только вы и сервер на другом конце.</p>
+<div class="applet">
+<canvas id="tunnel" width="440" height="200" role="img" aria-label="Схема пути: ваш компьютер, провайдер, сервер BentaVpn, сайт"></canvas>
+<div class="panel">
+<fieldset><legend>Соединение</legend>
+<label><input type="radio" name="mode" value="off"> Без VPN</label>
+<label><input type="radio" name="mode" value="on" checked> Через BentaVpn</label>
+</fieldset>
+<button type="button" id="play">Пауза</button>
+</div>
+</div>
+<table class="grid" id="sees" aria-live="polite">
+<caption>Кто что видит</caption>
+<thead><tr><th scope="col">Кто</th><th scope="col">Что видно</th></tr></thead>
+<tbody>
+<tr><th scope="row">Хозяин Wi-Fi и провайдер</th><td></td></tr>
+<tr><th scope="row">Сервер VPN</th><td></td></tr>
+<tr><th scope="row">Сайт</th><td></td></tr>
+</tbody>
+</table>
+<p>Почти все сайты сейчас работают по HTTPS, поэтому содержимое страниц закрыто и без VPN. Тоннель прячет ещё и адреса: на какие сайты вы ходите.</p>
+<div class="pipe" role="separator"></div>
+<h2 id="cipher">Зашифруйте письмо сами</h2>
+<p>Напишите что-нибудь и нажмите кнопку. Шифр настоящий, AES-256. Считает его ваш браузер, и письмо никуда не отправляется.</p>
+<form id="lab" class="lab">
+<label for="msg">Письмо</label>
+<input id="msg" type="text" maxlength="60" value="Привет! Буду в семь." autocomplete="off">
+<button type="submit">Зашифровать</button>
+<output id="hex" for="msg" aria-live="polite">Здесь появится то, что увидел бы сосед по Wi-Fi.</output>
+<button type="button" id="open" disabled>Открыть ключом</button>
+</form>
+</section>
+
+<section id="price" data-title="Тарифы">
+<header class="top"><img src="img/coins.gif" width="200" height="200" alt=""><h1>Тарифы</h1></header>
+<div class="work" id="planWork"><img src="img/barrier.gif" width="200" height="200" alt="Мигающее заграждение"><p><strong>Идут работы.</strong><br>Цены на сайт ещё не добавлены. Скоро они встанут в эту таблицу.</p></div>
+<table class="grid" id="plans"><caption>Тарифы BentaVpn</caption><thead><tr><th scope="col">Тариф</th><th scope="col">Срок</th><th scope="col">Устройств</th><th scope="col">Цена</th></tr></thead><tbody></tbody></table>
+<h2>Как оплатить</h2>
+<p id="payment"></p>
+</section>
+
+<section id="get" data-title="Скачать">
+<header class="top"><img src="img/pc.gif" width="200" height="200" alt=""><h1>Скачать</h1></header>
+<div class="work" id="getWork"><img src="img/barrier.gif" width="200" height="200" alt="Мигающее заграждение"><p><strong>Идут работы.</strong><br>Файлы на сайт ещё не добавлены. Скоро в таблице загорятся ссылки.</p></div>
+<table class="grid" id="files"><caption>Выберите свою систему</caption><thead><tr><th scope="col">Система</th><th scope="col">Версия</th><th scope="col">Размер</th><th scope="col">Файл</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="faq" data-title="Вопросы">
+<header class="top"><img src="img/quest.gif" width="200" height="200" alt=""><h1>Вопросы</h1></header>
+<ul class="orbs" id="toc"></ul>
+<div class="pipe" role="separator"></div>
+<div id="answers">
+<h2>Что скрывает VPN?</h2>
+<p>От хозяина Wi-Fi и провайдера: адреса сайтов, которые вы открываете. От самих сайтов: ваш настоящий IP-адрес, вместо него они видят адрес сервера VPN.</p>
+<h2>А чего он не скрывает?</h2>
+<p>Если вы вошли на сайт под своим именем, сайт знает, что это вы. Файлы cookie тоже остаются на месте. От вирусов и поддельных страниц VPN не спасает.</p>
+<h2>Провайдер поймёт, что у меня VPN?</h2>
+<p>Он видит, что вы соединены с каким-то сервером и сколько данных прошло. Что внутри, не видит.</p>
+<h2>Значит, теперь всё видит сервер VPN?</h2>
+<p>Он видит, на какие сайты идёт ваш трафик, как раньше видел провайдер. Поэтому важно, кто держит сервер и что он записывает.</p>
+<h2>Какие записи ведёт BentaVpn?</h2>
+<p data-service="logs"></p>
+<h2>В каких странах стоят серверы?</h2>
+<p data-service="countries"></p>
+<h2>Какой используется протокол?</h2>
+<p data-service="protocol"></p>
+<h2>Почему с VPN иногда медленнее?</h2>
+<p>Данные делают крюк через сервер. Чем он дальше и чем больше на нём людей, тем заметнее задержка.</p>
+<h2>Можно ли вернуть деньги?</h2>
+<p data-service="refund"></p>
+</div>
+</section>
+
+<section id="contact" data-title="Связь">
+<header class="top"><img src="img/mail.gif" width="200" height="200" alt=""><h1>Связь</h1></header>
+<table class="grid" id="contacts"><caption>Куда писать</caption><tbody></tbody></table>
+<div class="pipe" role="separator"></div>
+<h2 id="banner">Наша кнопка</h2>
+<p>Поставьте её на свою страницу, если BentaVpn вам нравится.</p>
+<p><img class="px big" src="img/banner.gif" width="176" height="62" alt="BentaVpn, свой тоннель"></p>
+<label for="code">Код кнопки</label>
+<textarea id="code" readonly rows="4" spellcheck="false"></textarea>
+<p><button type="button" id="copy">Скопировать код</button> <span id="copied" role="status"></span></p>
+</section>
+
+</main>
+<footer>
+<div class="pipe" role="separator"></div>
+<p class="foot">[ <a href="#home">Главная</a> | <a href="#how">Как работает</a> | <a href="#price">Тарифы</a> | <a href="#get">Скачать</a> | <a href="#faq">Вопросы</a> | <a href="#contact">Связь</a> ]</p>
+<div class="end">
+<address>© 2026 BentaVpn<br>Страница изменена <span id="opened"></span><br><button type="button" class="link" id="noimg" aria-pressed="false">Показать без картинок</button></address>
+<p class="badges"><img class="px" src="img/banner.gif" width="88" height="31" alt="BentaVpn"> <img class="px" src="img/any.gif" width="88" height="31" alt="Смотрите в любом браузере"></p>
+</div>
+</footer>
+</div>
+<div class="status" id="status" aria-hidden="true"><span id="msgline">Готово</span><span class="lamp"></span></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
