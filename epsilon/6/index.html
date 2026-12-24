@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru" data-tone="vy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Epsilon VPN: то, что видит чужая сеть, меньше ε</title>
+<meta name="description" content="VPN для телефона и компьютера. Первые 3 дня бесплатно, потом от 149 ₽ в месяц.">
+<meta name="theme-color" content="#a3b3ac">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/stix-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1798134929">
+</head>
+<body>
+<a class="skip" href="#start">Сразу к настройке</a>
+<main id="top">
+  <section class="hero">
+    <div class="stage">
+      <div class="book"><canvas id="view" aria-hidden="true"></canvas>
+        <div class="page left">
+          <h1>То, что видит чужая сеть, меньше <i>ε</i></h1>
+          <p>Epsilon – это VPN для телефона и компьютера. Хозяин Wi‑Fi видит, что вы подключены к VPN, но не видит, какие сайты вы открываете.</p>
+          <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
+          <small>Потом от 149 ₽ в месяц за одно устройство</small>
+        </div>
+        <div class="page right wide">
+          <h2>Определение</h2>
+          <p class="formula" aria-label="Видно сети меньше эпсилон"><span data-k="a">|видно сети|</span> <span data-k="b">&lt;</span> <span data-k="c"><i>ε</i></span></p>
+          <dl class="key"><div data-k="a"><dt>|видно сети|</dt><dd>всё, что хозяин чужого Wi‑Fi узнаёт о вас, пока вы в его сети</dd></div><div data-k="c"><dt><i>ε</i></dt><dd>сколь угодно малая величина. Здесь это подключение к VPN и сколько данных прошло</dd></div></dl>
+        </div>
+      </div>
+      <header class="top"><a class="logo" href="#top">Epsilon</a><nav aria-label="Разделы"><a href="#start">Доказательство</a><a href="#price">Следствия</a><a href="#faq">Вопросы</a></nav><button class="plain" data-open="login">Войти</button></header>
+    </div>
+  </section>
+
+  <section class="def narrow">
+    <h2>Определение</h2>
+    <p class="formula" aria-label="Видно сети меньше эпсилон"><span>|видно сети|</span> <span>&lt;</span> <span><i>ε</i></span></p>
+    <dl class="key"><div><dt>|видно сети|</dt><dd>всё, что хозяин чужого Wi‑Fi узнаёт о вас, пока вы в его сети</dd></div><div><dt><i>ε</i></dt><dd>сколь угодно малая величина. Здесь это подключение к VPN и сколько данных прошло</dd></div></dl>
+  </section>
+
+  <section class="proof" id="start">
+    <div class="th"><h2>Теорема</h2><p>Если Epsilon включён, хозяин чужой сети не узнает, какие сайты вы открываете.</p></div>
+    <div class="pr">
+      <h2>Доказательство</h2>
+      <fieldset><legend>Проведём его на вашем устройстве</legend><div id="os" class="seg"></div></fieldset>
+      <ol id="steps"><li><b></b><span></span></li><li><b></b><span></span></li><li><b></b><span></span></li></ol>
+      <p class="qed">Дальше трафик идёт через VPN, и адресов сайтов в чужой сети не видно. Что и требовалось доказать.</p>
+      <button class="cta" data-open="trial">Начать 3 дня бесплатно</button>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <h2>Следствие: сколько это стоит</h2>
+    <div class="tab"><table id="tab"><caption>Цена за весь срок, в рублях</caption></table></div>
+    <div class="deal"><p class="sum" aria-live="polite"></p><div><button class="cta" data-open="pay">Выбрать этот тариф</button><small>Новым пользователям первые 3 дня бесплатно</small></div></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div><h2>Вопросы</h2><button class="line" data-open="help">Не получается подключить?</button></div>
+    <div id="faqs"></div>
+  </section>
+
+  <section class="end">
+    <picture><source media="(max-width:759px)" srcset="f/n00.webp?v=1798134929"><img src="f/w00.webp?v=1798134929" alt="" loading="lazy" width="1600" height="900"></picture>
+    <div><h2>Проверьте сами</h2><button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button><small>Понравится, останетесь за 149 ₽ в месяц</small></div>
+  </section>
+</main>
+<footer><span>Epsilon VPN</span><button class="plain" data-open="help">Помощь</button><button class="plain" data-open="login">Личный кабинет</button><a href="../">Все варианты дизайна</a></footer>
+<script>location.search.includes("qa")&&document.write("<script src=qa.js?1798134930><\/script>")</script>
+<script type="module" src="app.js?v=1798134929"></script>
+</body>
+</html>

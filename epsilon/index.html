@@ -20,7 +20,7 @@ input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor
 label span{display:flex;align-items:center;min-height:46px;padding:0 15px;border-radius:12px;background:#eceef1}
 input:checked+span{background:#14181d;color:#fff}
 input:focus-visible+span,a:focus-visible{outline:3px solid #2c62ff;outline-offset:2px}
-.view{margin-left:auto}
+.view{margin-left:auto}small{font-size:13px;font-weight:400;opacity:.75;margin-left:7px}
 a{color:inherit;display:inline-flex;align-items:center;min-height:46px;text-underline-offset:4px}
 main{flex:1;min-height:0;display:grid;place-items:center}
 iframe{border:0;width:100%;height:100%;background:#fff}
@@ -36,8 +36,9 @@ iframe{border:0;width:100%;height:100%;background:#fff}
 <label><input type="radio" name="v" value="1"><span>1. Стена</span></label>
 <label><input type="radio" name="v" value="2"><span>2. Город</span></label>
 <label><input type="radio" name="v" value="3"><span>3. Фраза</span></label>
-<label><input type="radio" name="v" value="4"><span>4. Прибор</span></label>
-<label><input type="radio" name="v" value="5" checked><span>5. Монолит</span></label></fieldset>
+<label><input type="radio" name="v" value="4"><span>4. Прибор <small>черновик</small></span></label>
+<label><input type="radio" name="v" value="5" checked><span>5. Монолит</span></label>
+<label><input type="radio" name="v" value="6"><span>6. Определение <small>черновик</small></span></label></fieldset>
 <fieldset class="set view" id="s"><legend class="vh">Экран</legend>
 <label><input type="radio" name="s" value="desk" checked><span>Компьютер</span></label>
 <label><input type="radio" name="s" value="phone"><span>Телефон</span></label></fieldset>
