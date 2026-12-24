@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Epsilon VPN: три дизайна</title>
+<title>Epsilon VPN: дизайны сайта</title>
 <link rel="icon" href="1/icon.svg">
 <style>
 @font-face{font-family:Geologica;src:url(1/fonts/geo-cyrillic.woff2) format("woff2");font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+2116}
@@ -33,19 +33,20 @@ iframe{border:0;width:100%;height:100%;background:#fff}
 <header>
 <h1>Epsilon VPN</h1>
 <fieldset class="set" id="v"><legend class="vh">Вариант</legend>
-<label><input type="radio" name="v" value="1" checked><span>1. Стена</span></label>
+<label><input type="radio" name="v" value="1"><span>1. Стена</span></label>
 <label><input type="radio" name="v" value="2"><span>2. Город</span></label>
 <label><input type="radio" name="v" value="3"><span>3. Фраза</span></label>
-<label><input type="radio" name="v" value="5"><span>5. Монолит</span></label></fieldset>
+<label><input type="radio" name="v" value="4"><span>4. Прибор</span></label>
+<label><input type="radio" name="v" value="5" checked><span>5. Монолит</span></label></fieldset>
 <fieldset class="set view" id="s"><legend class="vh">Экран</legend>
 <label><input type="radio" name="s" value="desk" checked><span>Компьютер</span></label>
 <label><input type="radio" name="s" value="phone"><span>Телефон</span></label></fieldset>
-<a id="open" href="1/">Открыть отдельно</a>
+<a id="open" href="5/">Открыть отдельно</a>
 </header>
 <main><iframe title="Вариант дизайна"></iframe></main>
 <script>
 const f=document.querySelector('iframe'),m=document.querySelector('main'),o=document.querySelector('#open')
-const h=(location.hash.slice(1)||'1').split('-')
+const h=(location.hash.slice(1)||'5').split('-')
 const qa=location.search
 const pick=(n,v)=>{const e=document.querySelector(`input[name=${n}][value="${v}"]`);if(e)e.checked=true}
 pick('v',h[0]);if(h[1])pick('s',h[1])
