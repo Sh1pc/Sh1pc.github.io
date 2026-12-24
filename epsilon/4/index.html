@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" data-tone="vy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Epsilon VPN: от вас остаётся только ε</title>
+<meta name="description" content="VPN для телефона и компьютера. Первые 3 дня бесплатно, потом от 149 ₽ в месяц.">
+<meta name="theme-color" content="#b7bcbb">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/sofia-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1798134539">
+</head>
+<body>
+<a class="skip" href="#start">Сразу к настройке</a>
+<main id="top">
+  <section class="hero">
+    <header class="top">
+      <a class="logo" href="#top">Epsilon</a>
+      <nav aria-label="Разделы"><a href="#seen">Что видно сети</a><a href="#start">Как начать</a><a href="#faq">Вопросы</a></nav>
+      <button class="plain" data-open="login">Войти</button>
+    </header>
+    <div class="say">
+      <h1>От вас в чужой сети остаётся только ε</h1>
+      <p>ε, эпсилон, в математике – сколь угодно малая величина. С Epsilon VPN хозяин Wi‑Fi видит, что вы подключены к VPN, но не видит, какие сайты вы открываете.</p>
+    </div>
+    <div class="unit" id="unit">
+      <img class="base" alt="" width="1800" height="776">
+      <canvas id="dial" aria-hidden="true"></canvas>
+      <img class="keys" alt=""><img class="sw" alt="">
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <button class="switch" id="sw" role="switch" aria-checked="false" aria-label="Epsilon"></button>
+      <span class="lab off" aria-hidden="true">выкл</span><span class="lab on" aria-hidden="true">вкл</span>
+      <fieldset id="term"><legend class="vh">Срок</legend></fieldset>
+      <span class="lab months" aria-hidden="true">срок, месяцев</span>
+      <p class="screen" id="screen" aria-live="polite"></p>
+      <span class="lab many" aria-hidden="true">сколько устройств</span>
+      <fieldset id="dev"><legend class="vh">Сколько устройств</legend></fieldset>
+      <button class="go" id="go"></button>
+    </div>
+    <p class="note">Цены за весь срок. Проба для новых пользователей, потом от 149 ₽ в месяц за одно устройство.</p>
+  </section>
+
+  <section class="seen" id="seen">
+    <h2>Что покажет хозяину сети его роутер</h2>
+    <table>
+      <thead><tr><td></td><th scope="col">Без VPN</th><th scope="col">С Epsilon</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Адреса сайтов, которые вы открываете</th><td>видны</td><td class="e">не видны</td></tr>
+        <tr><th scope="row">Что подключён VPN</th><td>VPN нет</td><td>видно</td></tr>
+        <tr><th scope="row">Сколько данных прошло</th><td>видно</td><td>видно</td></tr>
+      </tbody>
+    </table>
+    <p>Две нижние строки и есть ε. По ним видно, что вы в сети, но не видно, куда вы заходите.</p>
+  </section>
+
+  <section class="macro" aria-hidden="true"><img src="d/macro.webp?v=1798134539" alt="" loading="lazy" width="1800" height="900"></section>
+
+  <section class="start" id="start">
+    <div class="start-h"><h2>Настройка в три шага</h2><fieldset><legend>Где включаем VPN</legend><div id="os" class="seg"></div></fieldset></div>
+    <ol id="steps"><li><b></b><span></span></li><li><b></b><span></span></li><li><b></b><span></span></li></ol>
+    <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
+  </section>
+
+  <section class="faq" id="faq">
+    <div><h2>Вопросы</h2><button class="line" data-open="help">Не получается подключить?</button></div>
+    <div id="faqs"></div>
+  </section>
+
+  <section class="end">
+    <h2>Сведите лишнее к ε</h2>
+    <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
+    <p>Понравится, останетесь за 149 ₽ в месяц</p>
+  </section>
+</main>
+<footer><span>Epsilon VPN</span><button class="plain" data-open="help">Помощь</button><button class="plain" data-open="login">Личный кабинет</button><a href="../">Все варианты дизайна</a></footer>
+<script>location.search.includes("qa")&&document.write("<script src=qa.js?1798134540><\/script>")</script>
+<script type="module" src="app.js?v=1798134539"></script>
+</body>
+</html>
