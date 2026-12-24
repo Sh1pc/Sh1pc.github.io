@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Epsilon VPN: потяни интернет к себе</title>
+<meta name="description" content="VPN для телефона и компьютера. Первые 3 дня бесплатно, потом от 149 ₽ в месяц.">
+<meta name="theme-color" content="#a9c9cc">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/dela-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1798131920">
+</head>
+<body>
+<a class="skip" href="#start">Сразу к настройке</a>
+<main id="top">
+  <section class="hero">
+    <header class="top">
+      <a class="logo" href="#top" aria-label="Epsilon, в начало"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="icon.svg#m"/></svg>Epsilon</a>
+      <nav aria-label="Разделы"><a href="#start">Как начать</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+      <button class="plain" data-open="login">Войти</button>
+    </header>
+    <div class="stage">
+      <h1><span>Потяни</span> <span>интернет</span> <span>к себе</span></h1>
+      <img class="cloud a" src="img/cloud.webp" alt="" width="640" height="300">
+      <canvas id="sea" aria-hidden="true"></canvas>
+      <img class="cloud b" src="img/cloud.webp" alt="" width="640" height="300">
+      <div class="zone"></div>
+      <div class="pull"><input id="t" type="range" min="0" max="100" value="0" step="1" aria-label="Потянуть город к себе"><span class="tip" aria-hidden="true"></span></div>
+    </div>
+    <div class="deck">
+      <p>Epsilon – это VPN для телефона и компьютера. Твоя личная верёвка до интернета: хозяин чужого Wi‑Fi не видит, какие сайты ты открываешь.</p>
+      <div class="go"><button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button><p>Потом от 149 ₽ в месяц за одно устройство</p></div>
+    </div>
+  </section>
+
+  <section class="how wave" id="start">
+    <div class="how-h"><h2>Отчалить можно за три шага</h2><fieldset><legend>Куда ставим?</legend><div id="os"></div></fieldset></div>
+    <ol id="steps">
+      <li><img src="img/cal.webp" alt="" loading="lazy" width="620" height="620"><b></b><span></span></li>
+      <li><img src="img/app.webp" alt="" loading="lazy" width="620" height="620"><b></b><span></span></li>
+      <li><img src="img/sw.webp" alt="" loading="lazy" width="620" height="620"><b></b><span></span></li>
+    </ol>
+    <button class="cta" data-open="trial">Начать 3 дня бесплатно</button>
+  </section>
+
+  <section class="price wave" id="price">
+    <div class="ship"><h2>Сколько вас на борту?</h2><div class="boat"><img id="boat" src="img/boat1.webp" alt="" width="1000" height="690"></div></div>
+    <div class="form">
+      <fieldset><legend>Телефоны и компьютеры</legend><div id="dev" class="seg"></div></fieldset>
+      <fieldset><legend>На сколько отплываем</legend><div id="term" class="terms"></div></fieldset>
+      <p class="sum" aria-live="polite"></p>
+      <button class="cta" data-open="pay">Выбрать этот тариф</button>
+      <p class="after">Новым пользователям первые 3 дня бесплатно</p>
+    </div>
+  </section>
+
+  <section class="see wave">
+    <h2>Что видит хозяин чужого Wi‑Fi</h2>
+    <p class="l"><b>Без VPN</b> Адреса сайтов, которые ты открываешь</p>
+    <p class="r"><b>С Epsilon</b> Верёвку. Куда она ведёт, ему не видно</p>
+    <small>То есть он знает, что ты подключён к VPN и сколько данных прошло, но не знает адресов.</small>
+  </section>
+
+  <section class="faq wave" id="faq">
+    <div class="faq-h"><h2>Спасательный круг</h2><img src="img/help.webp" alt="" loading="lazy" width="620" height="620"><button class="cta second" data-open="help">Помочь с настройкой</button></div>
+    <div id="faqs"></div>
+  </section>
+
+  <section class="end">
+    <h2>Город уже ждёт</h2>
+    <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
+    <p>Понравится, останешься за 149 ₽ в месяц</p>
+    <picture><source media="(max-width:759px)" srcset="f/n29.webp"><img src="f/w29.webp" alt="" loading="lazy" width="1600" height="1000"></picture>
+  </section>
+</main>
+<footer><span>Epsilon VPN</span><button class="plain" data-open="help">Помощь</button><button class="plain" data-open="login">Личный кабинет</button><a href="../">Все варианты дизайна</a></footer>
+<script>location.search.includes("qa")&&document.write("<script src=qa.js?1798131920><\/script>")</script>
+<script type="module" src="app.js?v=1798131920"></script>
+</body>
+</html>
