@@ -617,6 +617,7 @@ function observeAnims(scope) {
   }), { rootMargin: '120px' });
   $$('figure.anim', scope).forEach(f => { if (!f._obs && f.offsetParent !== null) { f._obs = true; io.observe(f); } });
 }
+document.addEventListener('toggle', e => { const d = e.target; if (d.tagName === 'DETAILS' && d.open) observeAnims(d); }, true);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => $$('figure.anim').forEach(f => f._draw && f.offsetParent && f._draw()), 150); });
 
 $$('.view.exam').forEach(initExam);
