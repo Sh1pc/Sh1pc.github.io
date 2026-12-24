@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#e3e7fb">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="fonts/geo-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1798132087">
+<link rel="stylesheet" href="style.css?v=1798132239">
 </head>
 <body data-on="false">
 <a class="skip" href="#start">Сразу к настройке</a>
@@ -27,6 +27,7 @@
       <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
       <p class="after">Потом от 149 ₽ в месяц за одно устройство</p>
     </div>
+    <img class="shot" data-shot="hero" alt="" hidden>
     <div class="play">
       <label class="word"><span>Напиши слово, стена его выдаст</span><input id="word" maxlength="11" value="секрет" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
       <button id="sw" class="sw" role="switch" aria-checked="false"><span class="sw-b"><i></i></span><span class="sw-t">Включить Epsilon</span></button>
@@ -43,6 +44,7 @@
   </section>
 
   <section class="how" id="start" data-pose="how">
+    <img class="shot" data-shot="how" alt="" hidden>
     <div class="col">
       <h2>Поставишь сам, вот весь путь</h2>
       <fieldset class="os"><legend>Что у тебя в руках?</legend><div id="os"></div></fieldset>
@@ -69,13 +71,14 @@
   </section>
 
   <section class="end" data-pose="end">
+    <img class="shot" data-shot="end" alt="" hidden>
     <h2>Три дня, чтобы понять самому</h2>
     <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
     <p class="after">Потом решишь, оставаться ли: месяц стоит 149 ₽</p>
   </section>
 </main>
 <footer><span>Epsilon VPN</span><button class="plain" data-open="help">Помощь</button><button class="plain" data-open="login">Личный кабинет</button><a href="../">Все варианты дизайна</a></footer>
-<script>location.search.includes("qa")&&document.write("<script src=qa.js?1798132087><\/script>")</script>
-<script type="module" src="app.js?v=1798132087"></script>
+<script>location.search.includes("qa")&&document.write("<script src=qa.js?1798132239><\/script>")</script>
+<script type="module" src="app.js?v=1798132239"></script>
 </body>
 </html>
