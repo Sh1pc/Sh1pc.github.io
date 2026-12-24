@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Epsilon VPN – свой проход в интернет</title>
+<meta name="description" content="VPN для iPhone, Android, Windows и macOS. Первые 3 дня бесплатно, потом от 149 ₽ в месяц.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cbbcf3">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/serif-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('epsilon-theme');if(t==='night')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="mark" viewBox="0 0 36 36"><path d="M31 10C20-3 3 15 19 16c6 0 5 3 0 3C3 20 10 38 28 25 22 35 3 36 3 26c0-6 6-8 11-9C1 14 14 1 26 3c7 1 8 7 5 7z"/><path d="M28 14q0 5 5 5-5 1-5 6-1-5-6-6 5 0 6-5"/></symbol></svg>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top" id="header">
+  <a class="logo" href="#main" aria-label="Epsilon VPN, в начало"><svg aria-hidden="true"><use href="#mark"/></svg>Epsilon</a>
+  <nav aria-label="Разделы"><a href="#how">Как подключить</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a></nav>
+  <button class="sky" type="button" id="theme" aria-pressed="false" aria-label="Ночная тема"><i></i></button>
+  <button class="enter" type="button" data-open="account">Войти</button>
+  <button class="go go-s" type="button" data-open="setup" data-cta-short>3 дня бесплатно</button>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="world world-back" aria-hidden="true"><div class="pic back"></div></div>
+  <h1 id="h1"><span>Свой проход</span> <span>в интернет</span></h1>
+  <div class="world world-front" aria-hidden="true"><div class="pic front"></div><div class="glow"></div><div class="man"></div></div>
+  <div class="lead">
+    <p>VPN для телефона и компьютера. Владелец Wi‑Fi не увидит, какие сайты ты открываешь.</p>
+    <button class="go" type="button" data-open="setup" data-pass><b data-cta>Попробовать 3 дня бесплатно</b><small data-cta-note>Потом от 149 ₽ в месяц за одно устройство</small></button>
+  </div>
+  <div class="flash" aria-hidden="true"></div>
+</section>
+
+<section class="watch" id="watch" aria-labelledby="h-watch">
+  <div class="watch-text">
+    <h2 id="h-watch">Что видит хозяин Wi‑Fi</h2>
+    <button class="switch" type="button" role="switch" aria-checked="false" id="vpn"><i></i><span>Включить Epsilon</span></button>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+  </div>
+  <div class="stage">
+    <ul class="sites" id="sites"><li>Почта</li><li>Банк</li><li>Карты</li><li>Видео</li></ul>
+    <p class="hidden-sites" aria-hidden="true">Только<br>VPN</p>
+    <div class="door" aria-hidden="true"><img src="img/door.webp" width="620" height="900" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="h-how">
+  <div class="how-text">
+    <h2 id="h-how">Три шага, и VPN включён</h2>
+    <fieldset class="tabs" id="systems"><legend>Что подключаем?</legend></fieldset>
+    <ol class="steps" id="steps" aria-live="polite"></ol>
+    <button class="go" type="button" data-open="setup" data-system><b id="how-cta">Начать на iPhone</b><small>3 дня бесплатно</small></button>
+  </div>
+  <div class="gadget" aria-hidden="true"><img id="gadget-phone" src="img/phone.webp" width="900" height="1000" alt="" loading="lazy"><img id="gadget-laptop" src="img/laptop.webp" width="1100" height="900" alt="" loading="lazy" hidden></div>
+</section>
+
+<section class="price" id="price" aria-labelledby="h-price">
+  <div class="price-head">
+    <h2 id="h-price">Чем дольше, тем дешевле месяц</h2>
+    <fieldset class="count" id="devices"><legend>Сколько устройств подключить? <span>Телефон и ноутбук – это два</span></legend></fieldset>
+  </div>
+  <fieldset class="arches" id="terms"><legend class="vh">На какой срок?</legend></fieldset>
+  <div class="total">
+    <p id="total" aria-live="polite"></p>
+    <button class="go" type="button" data-open="setup" id="total-go"><b></b><small></small></button>
+    <button class="plain" type="button" data-open="pay" id="total-pay">Оплатить сразу</button>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="faq-head"><h2 id="h-faq">Что спрашивают перед стартом</h2><p>Нет нужного ответа или что-то не открылось?</p><button class="plain" type="button" data-open="help">Открыть помощь</button></div>
+  <div class="faq-list" id="faq-list"></div>
+</section>
+
+<section class="last" id="last" aria-labelledby="h-last">
+  <div class="world world-back" aria-hidden="true"><div class="pic back"></div></div>
+  <h2 id="h-last"><span>На расстоянии</span> <svg role="img" aria-label="эпсилон"><use href="#mark"/></svg></h2>
+  <div class="world world-front" aria-hidden="true"><div class="pic front"></div><div class="glow"></div><div class="man"></div></div>
+  <div class="lead">
+    <p>Так в математике обозначают сколь угодно малое расстояние. До своего VPN осталось три шага.</p>
+    <button class="go" type="button" data-open="setup"><b data-cta>Попробовать 3 дня бесплатно</b><small data-cta-note>Потом от 149 ₽ в месяц за одно устройство</small></button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg>Epsilon</a>
+  <button type="button" data-open="account">Личный кабинет</button><button type="button" data-open="help">Помощь</button>
+</footer>
+
+<dialog class="flow" id="flow" aria-labelledby="flow-title"></dialog>
+<noscript><p class="nojs">Чтобы выбрать тариф и подключиться, включи JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
