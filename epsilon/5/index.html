@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru" data-tone="vy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Epsilon VPN: снаружи стена, внутри ваш интернет</title>
+<meta name="description" content="VPN для телефона и компьютера. Первые 3 дня бесплатно, потом от 149 ₽ в месяц.">
+<meta name="theme-color" content="#7389ad">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/com-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1798134123">
+</head>
+<body>
+<a class="skip" href="#start">Сразу к настройке</a>
+<main id="top">
+  <section class="hero">
+    <canvas id="view" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="logo" href="#top">Epsilon</a>
+      <nav aria-label="Разделы"><a href="#start">Как начать</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+      <button class="plain" data-open="login">Войти</button>
+    </header>
+    <div class="say">
+      <h1>Снаружи глухая стена, внутри ваш интернет</h1>
+      <p>Epsilon – это VPN для телефона и компьютера. Хозяин чужого Wi‑Fi не видит, какие сайты вы открываете.</p>
+      <div class="go"><button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button><small>Потом от 149 ₽ в месяц за одно устройство</small></div>
+    </div>
+    <div class="turn">
+      <output id="side" aria-live="off"></output>
+      <input id="t" type="range" min="0" max="100" value="0" step="1" aria-label="Обойти монолит">
+      <div class="ends" aria-hidden="true"><span>Сторона сети</span><span>Ваша сторона</span></div>
+    </div>
+  </section>
+
+  <section class="sides">
+    <figure><img src="f/w00.webp?v=1798134123" alt="Монолит сбоку: глухая чёрная стена" loading="lazy" width="1440" height="810"><figcaption><h2>Что видит хозяин сети</h2><p>Вы подключены к VPN, и сколько данных прошло. Адресов сайтов он не видит.</p></figcaption></figure>
+    <figure><img src="f/w39.webp?v=1798134123" alt="Монолит спереди: золотая буква эпсилон" loading="lazy" width="1440" height="810"><figcaption><h2>Что видите вы</h2><p>Свой обычный интернет. Без VPN хозяин чужого Wi‑Fi видел бы адреса сайтов, которые вы открываете.</p></figcaption></figure>
+  </section>
+
+  <section class="price" id="price">
+    <h2>Чем дольше срок, тем дешевле месяц</h2>
+    <div class="steles"><div class="pics" aria-hidden="true"></div><fieldset id="term"><legend class="vh">На какой срок</legend></fieldset></div>
+    <div class="deal">
+      <fieldset><legend>Сколько устройств</legend><div id="dev" class="seg"></div></fieldset>
+      <p class="sum" aria-live="polite"></p>
+      <div><button class="cta gold" data-open="pay">Выбрать этот тариф</button><small>Новым пользователям первые 3 дня бесплатно</small></div>
+    </div>
+  </section>
+
+  <section class="start" id="start">
+    <div class="start-h"><h2>Три шага до своей стороны</h2><fieldset><legend>Где включаем VPN</legend><div id="os" class="seg"></div></fieldset></div>
+    <ol id="steps">
+      <li><img src="f/w00.webp?v=1798134123" alt="" loading="lazy" width="1440" height="810"><b></b><span></span></li>
+      <li><img src="f/w14.webp?v=1798134123" alt="" loading="lazy" width="1440" height="810"><b></b><span></span></li>
+      <li><img src="f/w39.webp?v=1798134123" alt="" loading="lazy" width="1440" height="810"><b></b><span></span></li>
+    </ol>
+    <button class="cta" data-open="trial">Начать 3 дня бесплатно</button>
+  </section>
+
+  <section class="faq" id="faq">
+    <div><h2>Вопросы</h2><button class="line" data-open="help">Не получается подключить?</button></div>
+    <div id="faqs"></div>
+  </section>
+
+  <section class="end">
+    <picture><source media="(max-width:759px)" srcset="f/n22.webp?v=1798134123"><img src="f/w22.webp?v=1798134123" alt="" loading="lazy" width="1440" height="810"></picture>
+    <div><h2>Перейдите на свою сторону</h2><button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button><small>Понравится, останетесь за 149 ₽ в месяц</small></div>
+  </section>
+</main>
+<footer><span>Epsilon VPN</span><button class="plain" data-open="help">Помощь</button><button class="plain" data-open="login">Личный кабинет</button><a href="../">Все варианты дизайна</a></footer>
+<script>location.search.includes("qa")&&document.write("<script src=qa.js?1798134127><\/script>")</script>
+<script type="module" src="app.js?v=1798134123"></script>
+</body>
+</html>
