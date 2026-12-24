@@ -4,6 +4,8 @@ window.bentaSound = (() => {
   let hum = null;
   let bus = null;
   let dark = null;
+  let yell = null;
+  let shout = null;
   let hiss = null;
   let loud = true;
   try { loud = localStorage.getItem('benta-mute') !== '1'; } catch {}
@@ -24,7 +26,10 @@ window.bentaSound = (() => {
     cap.threshold.value = -9;
     cap.ratio.value = 10;
     cap.attack.value = .002;
+    yell = ac.createGain();
+    yell.gain.value = 1.3;
     master.connect(cap).connect(ac.destination);
+    yell.connect(ac.destination);
     hush();
     hiss = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
     const d = hiss.getChannelData(0);
@@ -59,12 +64,18 @@ window.bentaSound = (() => {
     bus?.disconnect();
     bus = ac.createGain();
     bus.connect(master);
+    shout?.disconnect();
+    shout = ac.createDynamicsCompressor();
+    shout.threshold.value = -12;
+    shout.ratio.value = 14;
+    shout.attack.value = .001;
+    shout.connect(yell);
   };
-  const out = (pan) => {
-    if (!pan || !ac.createStereoPanner) return bus;
+  const out = (pan, to = bus) => {
+    if (!pan || !ac.createStereoPanner) return to;
     const p = ac.createStereoPanner();
     p.pan.value = Math.max(-1, Math.min(1, pan));
-    p.connect(bus);
+    p.connect(to);
     return p;
   };
   const tone = (freq, at, len, type = 'square', vol = .12, pan = 0, to = 0) => {
@@ -81,7 +92,7 @@ window.bentaSound = (() => {
     o.start(t);
     o.stop(t + len);
   };
-  const noise = (at, len, vol, from, to = from, pan = 0, soft = .004, q = .9) => {
+  const noise = (at, len, vol, from, to = from, pan = 0, soft = .004, q = .9, to2 = bus) => {
     if (!ac || !loud) return;
     const o = ac.createBufferSource();
     const f = ac.createBiquadFilter();
@@ -96,7 +107,7 @@ window.bentaSound = (() => {
     v.gain.setValueAtTime(.0001, t);
     v.gain.exponentialRampToValueAtTime(vol, t + soft);
     v.gain.exponentialRampToValueAtTime(.0001, t + len);
-    o.connect(f).connect(v).connect(out(pan));
+    o.connect(f).connect(v).connect(out(pan, to2));
     o.start(t, Math.random());
     o.stop(t + len);
   };
@@ -113,15 +124,15 @@ window.bentaSound = (() => {
     v.gain.setValueAtTime(vol, t);
     v.gain.setValueAtTime(vol, t + .72);
     v.gain.exponentialRampToValueAtTime(.001, t + 1.05);
-    o.connect(v).connect(out(pan));
+    o.connect(v).connect(out(pan, shout));
     o.start(t);
     o.stop(t + 1.05);
   };
   const scream = (pitch = 1) => {
     [610, 653, 927, 1310, 1391].forEach((f, i) => wail(f * pitch, f * pitch * 1.5, f * pitch * .6, .17, i % 2 ? .4 : -.4));
     wail(82, 74, 36, .3, 0);
-    noise(0, 1.05, 1.1, 2600, 900, 0, .003, .5);
-    noise(0, .5, .9, 1500, 700, 0, .003, .5);
+    noise(0, 1.05, .8, 2600, 900, 0, .003, .5, shout);
+    noise(0, .5, .6, 1500, 700, 0, .003, .5, shout);
   };
   const darkTo = (v, s = .4) => { if (dark && ac) dark.gain.setTargetAtTime(v, ac.currentTime, s); };
   const humTo = (v) => { if (hum && ac) hum.gain.setTargetAtTime(v, ac.currentTime, .15); };
