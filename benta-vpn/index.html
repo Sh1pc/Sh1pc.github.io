@@ -8,7 +8,7 @@
 <meta name="description" content="BentaVpn: зашифрованный тоннель между вашим устройством и сервером.">
 <meta name="theme-color" content="#c0c0c0">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#content">Сразу к тексту</a>
@@ -159,10 +159,26 @@
 
 <section id="backrooms" data-title="Бэкрумс">
 <h1 class="only">Вы свернули не туда</h1>
-<p class="lead">Это бэкрумс. Жёлтые коридоры, гудят лампы, выхода не видно.</p>
-<div class="applet room"><img id="room" src="img/room0.gif" width="440" height="260" alt="Пустой жёлтый офисный коридор без окон и дверей.">
-<div class="panel"><p id="where" role="status">Комната 1.</p><div class="ways"><button type="button" data-way="l">Налево</button><button type="button" data-way="f">Прямо</button><button type="button" data-way="r">Направо</button></div></div></div>
-<p>Настоящий выход один: <a href="#home">на главную</a>.</p>
+<p class="lead">Это бэкрумс. Соберите три куска трубы, найдите тоннель и вылезайте.</p>
+<div class="applet game" id="game">
+<div class="screen">
+<canvas id="maze" width="320" height="226" tabindex="0" role="img" aria-label="Игра: коридоры бэкрумс от первого лица, внизу панель с зарядом, трубами, лицом Васи и картой"></canvas>
+<p class="toast" id="toast" role="status"></p>
+<div class="cover" id="cover">
+<h2 id="cTitle">БЭКРУМС</h2>
+<p id="cText">Лампа садится, капуста её подзаряжает. Сосед по Wi-Fi подглядывает и ворует заряд.</p>
+<button type="button" id="start">Играть</button>
+<p class="keys">Стрелки или WASD. На телефоне кнопки ниже.</p>
+</div>
+</div>
+<div class="panel">
+<div class="pad" role="group" aria-label="Управление">
+<button type="button" data-hold="left" aria-label="Повернуть налево">◄</button><button type="button" data-hold="up" aria-label="Идти вперёд">▲</button><button type="button" data-hold="down" aria-label="Идти назад">▼</button><button type="button" data-hold="right" aria-label="Повернуть направо">►</button>
+</div>
+<div class="ways"><button type="button" id="pause" disabled>Пауза</button><button type="button" id="sound" aria-pressed="true">Звук: вкл</button><a class="btn" href="#home">Выйти на сайт</a></div>
+</div>
+</div>
+<p id="best" class="moral"></p>
 </section>
 
 </main>
@@ -176,7 +192,8 @@
 </footer>
 </div>
 <div class="status" id="status" aria-hidden="true"><span id="msgline">Готово</span><span class="lamp"></span></div>
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>

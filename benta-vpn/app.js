@@ -364,27 +364,6 @@
     }, 60);
   });
 
-  let steps = 1;
-  const remarks = {
-    2: 'Комната 2. Очень похожа на первую.',
-    4: 'Комната 4. Лампа гудит на той же ноте.',
-    6: 'Комната 6. Следующая будет седьмая.',
-    7: 'Комната 7. Сикс-севен.',
-    10: 'Комната 10. Вась, связи тут нет.',
-    13: 'Комната 13. На полу лист капусты.',
-    20: 'Комната 20. Хватит, выход внизу.',
-  };
-  document.querySelectorAll('[data-way]').forEach((b) => b.addEventListener('click', () => {
-    steps++;
-    const shift = { l: 1, f: 2, r: 1 }[b.dataset.way];
-    const now = Number($('room').dataset.n || 0);
-    const n = (now + shift) % 3;
-    $('room').dataset.n = n;
-    $('room').src = `img/room${n}.gif`;
-    $('room').classList.toggle('flip', b.dataset.way === 'l' ? steps % 2 === 0 : steps % 3 === 0);
-    $('where').textContent = remarks[steps] || `Комната ${steps}.`;
-  }));
-
   const bun = $('bun');
   const spots = [[58, 66], [76, 58], [43, 77], [78, 76], [60, 44], [60, 79], [78, 36], [45, 58], [68, 25], [77, 15], [59, 11], [44, 40]];
   let pose = 0;
