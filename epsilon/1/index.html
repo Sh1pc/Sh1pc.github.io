@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Epsilon VPN: чужие видят только стену</title>
+<meta name="description" content="VPN для телефона и компьютера. Первые 3 дня бесплатно, потом от 149 ₽ в месяц.">
+<meta name="theme-color" content="#e3e7fb">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/geo-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1798131183">
+</head>
+<body data-on="false">
+<a class="skip" href="#start">Сразу к настройке</a>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Epsilon, в начало"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="icon.svg#m"/></svg>Epsilon</a>
+  <nav aria-label="Разделы"><a href="#start">Как начать</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+  <button class="plain" data-open="login">Войти</button>
+</header>
+<canvas id="wall" aria-hidden="true"></canvas>
+<main id="top">
+  <section class="hero" data-pose="hero">
+    <h1>Чужие видят<br>только стену</h1>
+    <div class="lead">
+      <p>Epsilon – это VPN для телефона и компьютера. Включи его, и владелец Wi‑Fi не увидит, какие сайты ты открываешь.</p>
+      <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
+      <p class="after">Потом от 149 ₽ в месяц за одно устройство</p>
+    </div>
+    <div class="play">
+      <label class="word"><span>Напиши слово, стена его выдаст</span><input id="word" maxlength="11" value="секрет" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
+      <button id="sw" class="sw" role="switch" aria-checked="false"><span class="sw-b"><i></i></span><span class="sw-t">Включить Epsilon</span></button>
+      <p class="hint" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="seen solid" aria-labelledby="seen-t">
+    <h2 id="seen-t">Что видит хозяин чужого Wi‑Fi</h2>
+    <div class="seen-g">
+      <div><h3>Без VPN</h3><p class="big">Адреса сайтов, которые ты открываешь</p><p>Страницы на https он не прочитает, но сами адреса заметит.</p></div>
+      <div class="in"><h3>С Epsilon</h3><p class="big">Только то, что ты подключён к VPN</p><p>Ещё сколько данных прошло. Адресов сайтов в этом потоке не разобрать.</p></div>
+    </div>
+  </section>
+
+  <section class="how" id="start" data-pose="how">
+    <div class="col">
+      <h2>Поставишь сам, вот весь путь</h2>
+      <fieldset class="os"><legend>Что у тебя в руках?</legend><div id="os"></div></fieldset>
+      <ol id="steps" aria-live="polite"></ol>
+      <button class="cta" data-open="trial">Начать 3 дня бесплатно</button>
+      <button class="plain" data-open="help">Не получается подключить?</button>
+    </div>
+  </section>
+
+  <section class="price" id="price" data-pose="price">
+    <div class="col">
+      <h2>Собери тариф под себя</h2>
+      <fieldset><legend>Сколько устройств</legend><div id="dev" class="seg"></div></fieldset>
+      <fieldset><legend>На какой срок</legend><div id="term" class="terms"></div></fieldset>
+      <p class="sum" aria-live="polite"></p>
+      <button class="cta" data-open="pay">Выбрать этот тариф</button>
+      <p class="after">Новым пользователям первые 3 дня бесплатно</p>
+    </div>
+  </section>
+
+  <section class="faq solid" id="faq" aria-labelledby="faq-t">
+    <h2 id="faq-t">Спрашивают перед стартом</h2>
+    <div id="faqs"></div>
+  </section>
+
+  <section class="end" data-pose="end">
+    <h2>Три дня, чтобы понять самому</h2>
+    <button class="cta" data-open="trial">Попробовать 3 дня бесплатно</button>
+    <p class="after">Потом решишь, оставаться ли: месяц стоит 149 ₽</p>
+  </section>
+</main>
+<footer><span>Epsilon VPN</span><button class="plain" data-open="help">Помощь</button><button class="plain" data-open="login">Личный кабинет</button><a href="../">Все варианты дизайна</a></footer>
+<script type="module" src="app.js?v=1798131183"></script>
+</body>
+</html>
