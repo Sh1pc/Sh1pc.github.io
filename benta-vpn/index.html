@@ -8,7 +8,7 @@
 <meta name="description" content="BentaVpn: зашифрованный тоннель между вашим устройством и сервером.">
 <meta name="theme-color" content="#c0c0c0">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#content">Сразу к тексту</a>
@@ -184,15 +184,15 @@
 <h2 id="cTitle">БЭКРУМС</h2>
 <p id="cText">Собери три куска трубы и найди тоннель. Сосед ищет тебя.</p>
 <p class="warn" id="warn"><b>Осторожно, страшно.</b> Скримеры, темнота и резкий громкий звук. Звук выключается кнопкой под игрой.</p>
-<button type="button" id="start">Играть</button>
-<p class="keys">Стрелки или WASD. На телефоне кнопки ниже.</p>
+<p class="go2"><button type="button" id="start">Играть</button> <button type="button" id="wide">На весь экран</button></p>
+<p class="keys">WASD ходить, мышь смотреть. Escape отпускает мышь.</p>
 </div>
 </div>
 <div class="panel">
 <div class="pad" role="group" aria-label="Управление">
 <button type="button" data-hold="left" aria-label="Повернуть налево">◄</button><button type="button" data-hold="up" aria-label="Идти вперёд">▲</button><button type="button" data-hold="down" aria-label="Идти назад">▼</button><button type="button" data-hold="right" aria-label="Повернуть направо">►</button>
 </div>
-<div class="ways"><button type="button" id="pause" disabled>Пауза</button><button type="button" id="sound" aria-pressed="true">Звук: вкл</button><a class="btn" href="#home">Выйти на сайт</a></div>
+<div class="ways"><button type="button" id="pause" disabled>Пауза</button><button type="button" id="sound" aria-pressed="true">Звук: вкл</button><button type="button" id="full">На весь экран</button><a class="btn" href="#home">Выйти на сайт</a></div>
 </div>
 </div>
 <p class="moral"><a href="#games">Все игры</a>. <span id="best"></span></p>
@@ -237,10 +237,10 @@
 </footer>
 </div>
 <div class="status" id="status" aria-hidden="true"><span id="msgline">Готово</span><span class="lamp"></span></div>
-<script src="config.js?v=7"></script>
-<script src="app.js?v=7"></script>
-<script src="sound.js?v=7"></script>
-<script src="game.js?v=7"></script>
-<script src="arcade.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="app.js?v=8"></script>
+<script src="sound.js?v=8"></script>
+<script src="game.js?v=8"></script>
+<script src="arcade.js?v=8"></script>
 </body>
 </html>

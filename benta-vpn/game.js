@@ -3,16 +3,24 @@
   const cv = $('maze');
   const g = cv.getContext('2d', { alpha: false });
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const W = 320, H = 180, HUD = 46, N = 19, TEX = 64, PROJ = 222, NEED = 3;
-  const frame = g.createImageData(W, H);
-  const px = new Uint32Array(frame.data.buffer);
-  const zbuf = new Float32Array(W);
+  let W = 320;
+  const H = 180, HUD = 46, N = 19, TEX = 64, PROJ = 222, NEED = 3;
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v / 16 - .5) / 18);
-  const cone = new Float32Array(W * H);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const r = Math.hypot((x - W / 2) / 165, (y - H * .54) / 112);
-    cone[y * W + x] = Math.max(.1, Math.min(1, 1.38 - r * 1.4));
-  }
+  let frame, px, zbuf, cone;
+  const size = (w) => {
+    W = w;
+    cv.width = W;
+    cv.height = H + HUD;
+    frame = g.createImageData(W, H);
+    px = new Uint32Array(frame.data.buffer);
+    zbuf = new Float32Array(W);
+    cone = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const r = Math.hypot((x - W / 2) / (W * .515), (y - H * .54) / 112);
+      cone[y * W + x] = Math.max(.1, Math.min(1, 1.38 - r * 1.4));
+    }
+  };
+  size(320);
   const rgb = (r, g2, b) => (255 << 24) | (b << 16) | (g2 << 8) | r;
   const pics = {};
   const sprites = {};
@@ -184,14 +192,14 @@
     toast.t = setTimeout(() => { $('toast').textContent = ''; }, ms);
   };
 
-  const { tone, noise, scream, hush, wake, humTo, darkTo } = window.bentaSound;
+  const { tone, noise, scream, hush, wake, humTo, darkTo, loud } = window.bentaSound;
   const side = (t) => Math.sin(Math.atan2(t.y - G.y, t.x - G.x) - G.a);
   const tune = {
     step: () => { tone(62 + rnd(16), 0, .08, 'triangle', .2); noise(0, .07, .05, 420, 200); },
     pipe: () => [392, 370, 262].forEach((f, i) => tone(f, i * .12, .3, 'triangle', .16)),
     cab: () => [330, 294].forEach((f, i) => tone(f, i * .07, .1, 'square', .07)),
     win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .12, .22)),
-    foot: (v, pan) => { tone(58 + rnd(8), 0, .16, 'sine', v, pan, 34); noise(.01, .12, v * .5, 260, 120, pan); },
+    foot: (v, pan) => { tone(62 + rnd(8), 0, .3, 'sine', v * 1.5, pan, 27); tone(118, 0, .07, 'triangle', v * .7, pan, 45); noise(.01, .16, v * .8, 240, 90, pan); },
     heart: (v) => { tone(52, 0, .14, 'sine', v, 0, 36); tone(47, .17, .16, 'sine', v * .8, 0, 32); },
     breath: (pan) => { noise(0, .8, .16, 500, 1300, pan, .3); noise(.95, 1.1, .2, 1100, 320, pan, .3); },
     whisper: (pan) => { for (let i = 0; i < 6; i++) noise(i * .13 + Math.random() * .05, .11, .12, 1800 + rnd(2600), 1200 + rnd(1800), pan, .03, 4); },
@@ -207,7 +215,7 @@
 
   const begin = () => {
     build();
-    Object.assign(G, { x: 1.5, y: 1.5, a: cell(2, 1) ? Math.PI / 2 : 0, power: 100, pipes: 0, time: 0, bob: 0, walked: 0, flash: 0, cheer: 0, flick: 1, nextFlick: 2, light: 1, want: 1, safe: 11, boo: null, show: null, dying: 0, next: 9 + Math.random() * 11, heart: 1, eerie: 5, had: [], log: [], seen: new Uint8Array(N * N), rooms: new Set(), said: {}, think: 0 });
+    Object.assign(G, { x: 1.5, y: 1.5, a: cell(2, 1) ? Math.PI / 2 : 0, power: 100, pipes: 0, time: 0, bob: 0, walked: 0, flash: 0, cheer: 0, flick: 1, nextFlick: 2, light: 1, want: 1, safe: 11, boo: null, show: null, dying: 0, next: 9 + Math.random() * 11, shake: 0, pitch: 0, heart: 1, eerie: 5, had: [], log: [], seen: new Uint8Array(N * N), rooms: new Set(), said: {}, think: 0 });
     letGo();
     wake();
     G.mode = 'play';
@@ -217,6 +225,8 @@
     humTo(.035);
     darkTo(.06, 2);
     cv.focus({ preventScroll: true });
+    grab();
+    if (big()) { last = 0; toast('Найди три куска трубы. Не шуми.', 4200); return requestAnimationFrame(tick); }
     const box = $('game').getBoundingClientRect();
     if (box.bottom > innerHeight || box.top < 0) $('game').scrollIntoView({ block: box.height > innerHeight ? 'start' : 'end' });
     toast('Найди три куска трубы. Не шуми.', 4200);
@@ -229,6 +239,7 @@
     $('warn').hidden = true;
     $('start').textContent = button;
     $('cover').hidden = false;
+    $('wide').hidden = big();
     $('toast').textContent = '';
     humTo(0);
     darkTo(0, .1);
@@ -237,9 +248,41 @@
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const best = () => { try { return +localStorage.getItem('benta-maze') || 0; } catch { return 0; } };
   const showBest = () => { $('best').textContent = best() ? `Лучший побег на этом устройстве: ${clock(best())}.` : ''; };
+  const big = () => document.fullscreenElement === $('game') || $('game').classList.contains('fake');
+  const fit = () => {
+    const on = big();
+    $('game').classList.toggle('full', on);
+    document.documentElement.classList.toggle('stuck', on);
+    $('full').textContent = on ? 'Свернуть' : 'На весь экран';
+    if (on) {
+      const tall = innerHeight > innerWidth;
+      size(tall ? 320 : Math.max(320, Math.min(500, Math.round(innerWidth / innerHeight * (H + HUD) / 2) * 2)));
+    } else size(320);
+    $('game').style.setProperty('--w', W);
+    if (G.map) draw();
+  };
+  const widen = async (on = !big()) => {
+    const box = $('game');
+    if (!on) { box.classList.remove('fake'); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}); return fit(); }
+    const ask = box.requestFullscreen || box.webkitRequestFullscreen;
+    try { await ask.call(box, { navigationUI: 'hide' }); } catch { box.classList.add('fake'); }
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) box.classList.add('fake');
+    try { await screen.orientation?.lock?.('landscape'); } catch {}
+    fit();
+  };
+  let mouse = false;
+  document.addEventListener('pointerdown', (e) => { mouse = e.pointerType === 'mouse'; $('game').classList.toggle('mouse', mouse); }, true);
+  const locked = () => document.pointerLockElement === cv;
+  const grab = () => {
+    if (!mouse || locked() || G.mode !== 'play') return;
+    try { const p = cv.requestPointerLock(); p?.catch?.(() => {}); } catch {}
+  };
+  const free = () => { if (locked()) document.exitPointerLock(); };
   const stop = (mode, why) => {
     if (G.mode !== 'play') return;
     G.mode = mode;
+    G.halt = performance.now();
+    free();
     letGo();
     $('pause').disabled = mode !== 'pause';
     if (mode === 'pause') {
@@ -270,6 +313,7 @@
     humTo(.035);
     darkTo(.06);
     cv.focus({ preventScroll: true });
+    grab();
     last = 0;
     requestAnimationFrame(tick);
   };
@@ -312,6 +356,7 @@
     hush();
     humTo(0);
     scream([1, 1.28, .8][n]);
+    buzz([220, 40, 320]);
   };
   const after = () => {
     G.light = 0;
@@ -343,7 +388,7 @@
     },
     back: (s) => {
       if (!s.n) { s.n = 1; s.next = 0; }
-      if (s.t > s.next && s.n < 8) { tune.foot(.1 + s.n * .055, 0); s.next = s.t + .58 - s.n * .03; s.n++; }
+      if (s.t > s.next && s.n < 8) { tune.foot(.1 + s.n * .07, 0); stomp(s.n * .08); s.next = s.t + .58 - s.n * .03; s.n++; }
       if (s.n >= 6 && !G.ghost) {
         const l = ahead(G.a + Math.PI, 1.5);
         if (l > .5) { G.ghost = spot(G.a + Math.PI, l); tune.breath(rnd(2) ? .7 : -.7); }
@@ -418,7 +463,7 @@
       if (l - k < .03) e.to = null;
     }
     e.step += dt * fast;
-    if (e.step > .95) { e.step = 0; const v = Math.max(0, .5 - d * .05); if (v > .02) tune.foot(v, side(e) * .9); }
+    if (e.step > .95) { e.step = 0; const v = Math.max(0, .75 - d * .075); if (v > .02) { tune.foot(v, side(e) * .9); stomp(e.act === 'hunt' ? v * 1.1 : v * .5); } }
     G.heart -= dt;
     const close = e.act === 'hunt' ? d : d + 3;
     if (G.heart <= 0) { G.heart = Math.max(.42, Math.min(1.5, close * .16)); if (close < 9) tune.heart(Math.max(.08, .5 - close * .05)); }
@@ -435,7 +480,10 @@
     }
   };
 
+  const buzz = (v) => { if (loud() && !calm.matches) try { navigator.vibrate?.(v); } catch {} };
+  const stomp = (v) => { G.shake = Math.min(1, Math.max(G.shake, v)); if (v > .16) buzz(Math.round(20 + v * 70)); };
   const update = (dt) => {
+    G.shake = Math.max(0, G.shake - dt * 2.6);
     G.light += Math.max(-dt * 6, Math.min(dt * 2.6, G.want - G.light));
     if (G.boo) {
       G.boo.t += dt;
@@ -521,9 +569,10 @@
   };
   const draw = () => {
     if (G.boo) return scare();
-    const ca = Math.cos(G.a), sa = Math.sin(G.a);
     const plane = W / 2 / PROJ;
-    const mid = Math.round(H / 2 + (calm.matches ? 0 : Math.sin(G.bob) * 2.2));
+    const shake = calm.matches ? 0 : G.shake;
+    const mid = Math.round(H / 2 + G.pitch + (calm.matches ? 0 : Math.sin(G.bob) * 2.2) + Math.sin(G.time * 47) * shake * 9);
+    const ca = Math.cos(G.a + Math.sin(G.time * 39) * shake * .03), sa = Math.sin(G.a + Math.sin(G.time * 39) * shake * .03);
     const glow = (.62 + .38 * Math.min(1, G.power / 45)) * G.flick * G.light;
     const amb = (x, y) => (x < 0 || y < 0 || x >= N || y >= N ? 0 : G.amb[y * N + x] * G.light * G.flick);
     const red = G.flash;
@@ -627,6 +676,10 @@
     for (const c of t) { g.drawImage(pics.num, set.indexOf(c) * 12, 0, 12, 18, x, y, 12, 18); x += 12; }
   };
   const hud = () => {
+    const left = (W - 320) / 2;
+    if (left) { g.fillStyle = '#c0c0c0'; g.fillRect(0, H, W, HUD); g.fillStyle = '#fff'; g.fillRect(0, H, W, 2); }
+    g.save();
+    g.translate(left, 0);
     g.drawImage(pics.hud, 0, H);
     digits(Math.ceil(G.power) + '%', 37, H + 19);
     digits(G.pipes + '/' + NEED, 103, H + 19);
@@ -650,6 +703,7 @@
     dot(G, '#ffffff');
     g.fillStyle = '#ff60ff';
     g.fillRect(Math.round(ox + Math.floor(G.x) * 2 + .5 + Math.cos(G.a) * 2.4), Math.round(oy + Math.floor(G.y) * 2 + .5 + Math.sin(G.a) * 2.4), 1, 1);
+    g.restore();
   };
 
   let last = 0;
@@ -671,7 +725,7 @@
   };
   window.bentaSound.bind($('sound'));
   addEventListener('keydown', (e) => {
-    if (G.mode === 'pause' && e.code === 'Escape') { e.preventDefault(); return resume(); }
+    if (G.mode === 'pause' && e.code === 'Escape' && !big()) { e.preventDefault(); if (performance.now() - G.halt > 500) resume(); return; }
     if (G.mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); return stop('pause'); }
     if (e.code === 'KeyM' && !e.repeat) return mute();
@@ -699,14 +753,36 @@
       setTimeout(off, 260);
     });
   });
+  $('full').addEventListener('click', async () => { G.moving = true; await widen(); setTimeout(() => { G.moving = false; grab(); }, 350); });
+  $('wide').addEventListener('click', async () => { G.moving = true; if (G.mode === 'pause') resume(); else if (G.ready) begin(); await widen(true); setTimeout(() => { G.moving = false; grab(); }, 350); });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((n) => document.addEventListener(n, () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) $('game').classList.remove('fake'); fit(); }));
+  addEventListener('resize', () => { if (big()) fit(); });
+  let held = false;
+  document.addEventListener('pointerlockchange', () => {
+    if (locked()) { held = true; return; }
+    if (held && G.mode === 'play' && !G.moving) stop('pause');
+    held = false;
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (!locked() || G.mode !== 'play' || G.boo) return;
+    if (Math.abs(e.movementX) > 400) return;
+    G.a += e.movementX * .0026;
+    G.pitch = Math.max(-55, Math.min(55, G.pitch - e.movementY * .32));
+  });
   let drag = null;
-  cv.addEventListener('pointerdown', (e) => { drag = e.clientX; try { cv.setPointerCapture(e.pointerId); } catch {} });
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return grab();
+    drag = [e.clientX, e.clientY];
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+  });
   cv.addEventListener('pointermove', (e) => {
-    if (drag == null || G.mode !== 'play') return;
-    G.a += (e.clientX - drag) / cv.clientWidth * (e.pointerType === 'touch' ? -3 : 3);
-    drag = e.clientX;
+    if (!drag || G.mode !== 'play') return;
+    G.a += (e.clientX - drag[0]) / cv.clientWidth * 3.4;
+    if (big()) G.pitch = Math.max(-55, Math.min(55, G.pitch - (e.clientY - drag[1]) / cv.clientHeight * 150));
+    drag = [e.clientX, e.clientY];
   });
   ['pointerup', 'pointercancel'].forEach((n) => cv.addEventListener(n, () => { drag = null; }));
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
 
   const load = (n) => new Promise((ok) => {
     const i = new Image();
@@ -716,6 +792,7 @@
     pics[n] = i;
   });
   $('start').disabled = true;
+  $('wide').disabled = true;
   const arm = () => {
     if (G.ready || G.loading || !$('backrooms').classList.contains('on')) return;
     G.loading = true;
@@ -726,6 +803,7 @@
       });
       G.ready = true;
       $('start').disabled = false;
+      $('wide').disabled = false;
     });
   };
   addEventListener('hashchange', arm);

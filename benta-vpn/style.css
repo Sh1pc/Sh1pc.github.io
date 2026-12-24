@@ -134,6 +134,17 @@ address{font-size:17px}
 .cover [hidden]{display:none}
 .cover .keys{font-size:clamp(13px,1.9vw,16px)}
 .cover button{font-size:19px;padding:9px 30px}
+.go2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.game .screen{overflow:hidden}
+html.stuck{overflow:hidden}
+.game.full{position:fixed;inset:0;z-index:50;max-width:none;width:100%;height:100%;margin:0;border:0;padding:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.game.full .screen{width:min(100vw,calc(100dvh*var(--w,320)/226));flex:none}
+.game.full canvas{border:0}
+.game.full canvas:focus-visible{outline:0}
+.game.full .panel{width:100%;padding:8px}
+.game.full .ways .btn{display:none}
+.game.full.mouse .panel{display:none}
+@media(orientation:landscape){.game.full .panel{position:absolute;inset:auto 0 calc(20.4dvh + 8px) 0;padding:0 10px;opacity:.72}.game.full .ways{position:fixed;top:6px;right:8px}.game.full .toast{top:17%}}
 .toast{pointer-events:none;position:absolute;left:50%;top:5%;transform:translateX(-50%);margin:0;background:#000060;color:#0ff;border:2px solid #5a6ed2;padding:4px 12px;font:700 clamp(13px,2vw,17px)/1.25 Arial,Helvetica,sans-serif;text-align:center;width:max-content;max-width:92%}
 .toast:empty{display:none}
 .game .panel{align-items:center}

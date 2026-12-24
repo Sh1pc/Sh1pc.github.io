@@ -145,5 +145,5 @@ window.bentaSound = (() => {
     return loud;
   };
   const bind = (b) => { buttons.push(b); b.addEventListener('click', toggle); paint(); };
-  return { wake, tone, noise, scream, hush, darkTo, humTo, toggle, bind };
+  return { loud: () => loud, wake, tone, noise, scream, hush, darkTo, humTo, toggle, bind };
 })();
