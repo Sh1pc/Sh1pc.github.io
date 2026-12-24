@@ -20,7 +20,8 @@
   const sections = [...document.querySelectorAll('main > section')];
   const show = () => {
     const id = location.hash.slice(1);
-    const cur = sections.find((s) => s.id === id) || sections[0];
+    if (id === 'content') return;
+    const cur = sections.find((s) => s.id === id) || (id ? $('backrooms') : sections[0]);
     sections.forEach((s) => s.classList.toggle('on', s === cur));
     document.querySelectorAll('.bar a').forEach((a) => {
       if (a.hash === '#' + cur.id) a.setAttribute('aria-current', 'page');
@@ -30,6 +31,7 @@
     return cur;
   };
   addEventListener('hashchange', () => {
+    if (location.hash === '#content') return;
     show();
     scrollTo(0, 0);
     $('content').focus({ preventScroll: true });
@@ -44,6 +46,7 @@
       location.hash = a.hash;
     } else go();
   });
+  if (location.hash === '#content') history.replaceState(null, '', ' ');
   show();
 
   $('opened').textContent = C.opened;
@@ -352,6 +355,36 @@
     requestAnimationFrame(loop);
   });
 
+  $('back96').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (location.hash && location.hash !== '#home') location.hash = 'home';
+    setTimeout(() => {
+      scrollTo(0, 0);
+      if (!document.body.classList.contains('noimg')) $('modem').click();
+    }, 60);
+  });
+
+  let steps = 1;
+  const remarks = {
+    2: 'Комната 2. Очень похожа на первую.',
+    4: 'Комната 4. Лампа гудит на той же ноте.',
+    6: 'Комната 6. Следующая будет седьмая.',
+    7: 'Комната 7. Сикс-севен.',
+    10: 'Комната 10. Вась, связи тут нет.',
+    13: 'Комната 13. На полу лист капусты.',
+    20: 'Комната 20. Хватит, выход внизу.',
+  };
+  document.querySelectorAll('[data-way]').forEach((b) => b.addEventListener('click', () => {
+    steps++;
+    const shift = { l: 1, f: 2, r: 1 }[b.dataset.way];
+    const now = Number($('room').dataset.n || 0);
+    const n = (now + shift) % 3;
+    $('room').dataset.n = n;
+    $('room').src = `img/room${n}.gif`;
+    $('room').classList.toggle('flip', b.dataset.way === 'l' ? steps % 2 === 0 : steps % 3 === 0);
+    $('where').textContent = remarks[steps] || `Комната ${steps}.`;
+  }));
+
   const bun = $('bun');
   const spots = [[58, 66], [76, 58], [43, 77], [78, 76], [60, 44], [60, 79], [78, 36], [45, 58], [68, 25], [77, 15], [59, 11], [44, 40]];
   let pose = 0;
@@ -431,12 +464,17 @@
     sealed = { key, iv, data };
     const hex = [...new Uint8Array(data)].map((b) => b.toString(16).padStart(2, '0'));
     $('hex').textContent = hex.join(' ');
+    const gab = ['фа', 'ватафа', 'пепе', 'шнейне'];
+    const words = Math.max(4, text.trim().split(/\s+/).length);
+    $('heard').hidden = false;
+    $('heard').replaceChildren('Сосед читает вслух: ', el('b', Array.from({ length: Math.min(12, words) }, (_, i) => gab[i % 4]).join(' ') + '.'));
     $('open').disabled = false;
   });
   $('open').addEventListener('click', async () => {
     if (!sealed) return;
     const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: sealed.iv }, sealed.key, sealed.data);
     $('hex').textContent = new TextDecoder().decode(out);
+    $('heard').hidden = true;
     $('open').disabled = true;
   });
 })();

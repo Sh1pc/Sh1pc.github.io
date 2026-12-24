@@ -8,7 +8,7 @@
 <meta name="description" content="BentaVpn: зашифрованный тоннель между вашим устройством и сервером.">
 <meta name="theme-color" content="#c0c0c0">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#content">Сразу к тексту</a>
@@ -86,7 +86,7 @@
 <tr><th scope="row">Сайт</th><td></td></tr>
 </tbody>
 </table>
-<p>Почти все сайты сейчас работают по HTTPS, поэтому содержимое страниц закрыто и без VPN. Тоннель прячет ещё и адреса: на какие сайты вы ходите.</p>
+<p>Почти все сайты сейчас работают по HTTPS, поэтому содержимое страниц закрыто и без VPN. Тоннель прячет ещё и адреса: на какие сайты вы ходите. А без тоннеля можно <a href="#backrooms">свернуть не туда</a>.</p>
 <div class="pipe" role="separator"></div>
 <h2 id="cipher">Зашифруйте письмо сами</h2>
 <p>Напишите что-нибудь и нажмите кнопку. Шифр настоящий, AES-256. Считает его ваш браузер, и письмо никуда не отправляется.</p>
@@ -96,6 +96,7 @@
 <button type="submit">Зашифровать</button>
 <output id="hex" for="msg" aria-live="polite">Здесь появится то, что увидел бы сосед по Wi-Fi.</output>
 <button type="button" id="open" disabled>Открыть ключом</button>
+<p class="heard" id="heard" role="status" hidden></p>
 </form>
 </section>
 
@@ -103,13 +104,14 @@
 <header class="top"><img src="img/coins.gif" width="200" height="200" alt=""><h1>Тарифы</h1></header>
 <div class="work" id="planWork"><img src="img/barrier.gif" width="200" height="200" alt="Мигающее заграждение"><p><strong>Идут работы.</strong><br>Цены на сайт ещё не добавлены. Скоро они встанут в эту таблицу.</p></div>
 <table class="grid" id="plans"><caption>Тарифы BentaVpn</caption><thead><tr><th scope="col">Тариф</th><th scope="col">Срок</th><th scope="col">Устройств</th><th scope="col">Цена</th></tr></thead><tbody></tbody></table>
+<div class="vasya six"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/six-still.gif"><img src="img/six.gif" width="240" height="240" alt="Золотые весы: на одной чаше цифра 6, на другой цифра 7. Чаши качаются."></picture><div><p class="say big-say">Сикс-севен.</p><p>Весы думают. Это не цена и не скидка.</p></div></div>
 <h2>Как оплатить</h2>
 <p id="payment"></p>
 </section>
 
 <section id="get" data-title="Скачать">
 <header class="top"><img src="img/pc.gif" width="200" height="200" alt=""><h1>Скачать</h1></header>
-<div class="work" id="getWork"><img src="img/barrier.gif" width="200" height="200" alt="Мигающее заграждение"><p><strong>Идут работы.</strong><br>Файлы на сайт ещё не добавлены. Скоро в таблице загорятся ссылки.</p></div>
+<div class="work cat" id="getWork"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/cat-still.gif"><img src="img/cat.gif" width="240" height="240" alt="Рыжий кот в строительной каске сидит перед заграждением."></picture><p><strong>Идут работы. Прораб на месте.</strong><br>Файлы на сайт ещё не добавлены. Зато котость в норме.</p></div>
 <table class="grid" id="files"><caption>Выберите свою систему</caption><thead><tr><th scope="col">Система</th><th scope="col">Версия</th><th scope="col">Размер</th><th scope="col">Файл</th></tr></thead><tbody></tbody></table>
 </section>
 
@@ -155,18 +157,26 @@
 <p><button type="button" id="copy">Скопировать код</button> <span id="copied" role="status"></span></p>
 </section>
 
+<section id="backrooms" data-title="Бэкрумс">
+<h1 class="only">Вы свернули не туда</h1>
+<p class="lead">Это бэкрумс. Жёлтые коридоры, гудят лампы, выхода не видно.</p>
+<div class="applet room"><img id="room" src="img/room0.gif" width="440" height="260" alt="Пустой жёлтый офисный коридор без окон и дверей.">
+<div class="panel"><p id="where" role="status">Комната 1.</p><div class="ways"><button type="button" data-way="l">Налево</button><button type="button" data-way="f">Прямо</button><button type="button" data-way="r">Направо</button></div></div></div>
+<p>Настоящий выход один: <a href="#home">на главную</a>.</p>
+</section>
+
 </main>
 <footer>
 <div class="pipe" role="separator"></div>
 <p class="foot">[ <a href="#home">Главная</a> | <a href="#how">Как работает</a> | <a href="#price">Тарифы</a> | <a href="#get">Скачать</a> | <a href="#faq">Вопросы</a> | <a href="#contact">Связь</a> ]</p>
 <div class="end">
 <address>© 2026 BentaVpn<br>Страница изменена <span id="opened"></span><br><button type="button" class="link" id="noimg" aria-pressed="false">Показать без картинок</button></address>
-<p class="badges"><img class="px" src="img/banner.gif" width="88" height="31" alt="BentaVpn"> <img class="px" src="img/any.gif" width="88" height="31" alt="Смотрите в любом браузере"></p>
+<p class="badges"><a href="#home" id="back96"><img class="px" src="img/1996.gif" width="88" height="31" alt="Верните 1996"></a> <img class="px" src="img/banner.gif" width="88" height="31" alt="BentaVpn"> <img class="px" src="img/any.gif" width="88" height="31" alt="Смотрите в любом браузере"></p>
 </div>
 </footer>
 </div>
 <div class="status" id="status" aria-hidden="true"><span id="msgline">Готово</span><span class="lamp"></span></div>
-<script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -114,6 +114,18 @@ address{font-size:17px}
 .vasya img{width:240px;height:240px;flex:none}
 .big-say{font-size:26px;padding:12px 18px;margin-bottom:14px}
 .big-say::before{content:"";position:absolute;left:-13px;top:50%;width:18px;height:18px;background:#fff;border:solid #000;border-width:0 0 2px 2px;transform:rotate(45deg) translateY(-60%)}
+.cat picture{flex:none;line-height:0}
+.work.cat img{width:200px;height:200px}
+.vasya p+p{margin:10px 0 0}
+.six{margin:8px 0}
+.heard{grid-column:1/-1;margin:4px 0 0;font-size:20px}
+.heard b{font-style:italic}
+.badges a{display:inline-block;padding:7px 0}
+.room img{width:100%;height:auto;border:2px inset #ddd;display:block}
+.room img.flip{transform:scaleX(-1)}
+.room .panel{align-items:center}
+.room .panel p{margin:0;font-weight:700}
+.ways{display:flex;flex-wrap:wrap;gap:6px}
 @media(hover:hover) and (min-width:900px){.status{display:flex}}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:22px}.orbs{columns:1}}
 @media(max-width:620px){
@@ -126,12 +138,12 @@ body{font-size:18px;background-image:none;background-color:var(--grey)}
 .z1,.z2,.z3{top:46%;height:27%}.z4,.z5{top:74%;height:23%}
 .z1{left:2%;width:29%}.z2{left:34%;width:31%}.z3{left:67%;width:32%}.z4{left:16%;width:25%}.z5{left:56%;width:27%}
 .dir dd{margin-left:22px}
-.vasya{gap:14px}.vasya img{width:150px;height:150px}.big-say{font-size:21px;padding:9px 12px}
+.vasya{gap:14px}.vasya img{width:150px;height:150px}.big-say{font-size:21px;padding:9px 12px 9px 18px}
 .top{gap:10px}.top img{width:120px;height:120px}
 .grid td,.grid th{padding:6px 6px;font-size:16px}
 .applet{padding:5px}
 .lab{grid-template-columns:minmax(0,1fr)}
-.work{gap:10px}.work img{width:112px;height:112px}.work p{font-size:17px;margin:8px 8px 8px 0}.work strong{font-size:22px}
+.work{gap:10px}.work img,.work.cat img{width:112px;height:112px}.work p{font-size:17px;margin:8px 8px 8px 0}.work strong{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.veil{animation:none;display:none}.field img{animation:none}.pipe{background-image:url(img/pipe-still.gif)}}
 @media(max-width:350px){.grid td,.grid th{padding:5px 4px;font-size:14px}}
