@@ -352,6 +352,73 @@
     requestAnimationFrame(loop);
   });
 
+  const bun = $('bun');
+  const spots = [[58, 66], [76, 58], [43, 77], [78, 76], [60, 44], [60, 79], [78, 36], [45, 58], [68, 25], [77, 15], [59, 11], [44, 40]];
+  let pose = 0;
+  let given = 0;
+  let turn = 0;
+  const pose2 = (n) => { pose = n; bun.style.backgroundPosition = `${n * 12.5}% 0`; };
+  setInterval(() => {
+    if (calm.matches || document.hidden || turn || pose > 3) return;
+    pose2((pose + 1) % 4);
+  }, 420);
+  const swing = (to) => {
+    clearInterval(turn);
+    if (calm.matches) { pose2(to); turn = 0; return; }
+    turn = setInterval(() => {
+      if (pose === to) { clearInterval(turn); turn = 0; return; }
+      pose2(pose + (to > pose ? 1 : -1));
+    }, 80);
+  };
+  let back = 0;
+  $('feed').addEventListener('click', () => {
+    if (given === spots.length) {
+      $('field').querySelectorAll('img').forEach((i) => i.remove());
+      given = 0;
+      $('call').hidden = true;
+      $('feed').textContent = 'Дать капусточку';
+      $('score').textContent = 'Предложено: 0. Съедено: 0.';
+      swing(0);
+      return;
+    }
+    const [x, y] = spots[given];
+    const i = el('img');
+    i.src = 'img/cabbage.png';
+    i.alt = '';
+    i.style.left = x + '%';
+    i.style.top = y + '%';
+    i.style.zIndex = y > 50 ? 2 : 1;
+    $('field').append(i);
+    given++;
+    const done = given === spots.length;
+    $('call').hidden = false;
+    $('call').textContent = done ? 'Патрик...' : 'Патрик, капусточк' + 'а'.repeat(given);
+    $('score').textContent = done ? 'Капуста кончилась. Патрик не дрогнул.' : `Предложено: ${given}. Съедено: 0.`;
+    if (done) $('feed').textContent = 'Убрать капусту';
+    clearTimeout(back);
+    swing(8);
+    if (!done) back = setTimeout(() => swing(0), 2600);
+  });
+
+  $('check').addEventListener('click', async () => {
+    const b = $('check');
+    b.disabled = true;
+    $('ping').textContent = 'Алло, Вась?';
+    const t = performance.now();
+    let ok = false;
+    try {
+      const stop = new AbortController();
+      const late = setTimeout(() => stop.abort(), 6000);
+      ok = (await fetch('img/new.gif?' + Date.now(), { cache: 'no-store', signal: stop.signal })).ok;
+      clearTimeout(late);
+    } catch {}
+    const ms = Math.max(1, Math.round(performance.now() - t));
+    setTimeout(() => {
+      $('ping').textContent = ok ? `Связь есть, Вась. ${ms} мс.` : 'Связи нет, Вась.';
+      b.disabled = false;
+    }, 500);
+  });
+
   let sealed = null;
   $('lab').addEventListener('submit', async (e) => {
     e.preventDefault();

@@ -8,7 +8,7 @@
 <meta name="description" content="BentaVpn: зашифрованный тоннель между вашим устройством и сервером.">
 <meta name="theme-color" content="#c0c0c0">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#content">Сразу к тексту</a>
@@ -50,9 +50,14 @@
 <dt><a href="#faq">Вопросы</a></dt>
 <dd>Что VPN скрывает, чего <em>не</em> скрывает и почему иногда медленнее.</dd>
 <dt><a href="#contact">Связь</a></dt>
-<dd>Куда писать и <a href="#contact" data-jump="banner">наша кнопка</a> 88 на 31 для вашей страницы.</dd>
+<dd>Вась на проводе. Ещё тут куда писать и <a href="#contact" data-jump="banner">наша кнопка</a> 88 на 31 для вашей страницы.</dd>
 </dl>
 <div class="side">
+<div class="hare" id="hare">
+<div class="field" id="field"><div class="bun" id="bun" role="img" aria-label="Заяц Патрик сидит на шахматном полу с равнодушным видом"></div><p class="say" id="call" hidden></p></div>
+<div class="feed"><button type="button" id="feed">Дать капусточку</button><p id="score" role="status">Предложено: 0. Съедено: 0.</p></div>
+</div>
+<p class="moral">Сосед по Wi-Fi зовёт ваши данные. Данные реагируют примерно так.</p>
 <table class="box"><caption>Что нового</caption><tbody id="news"></tbody></table>
 <div class="counter"><span id="count" aria-hidden="true"></span><p id="countText">Столько раз вы открывали эту страницу. Чужих визитов мы не считаем.</p></div>
 </div>
@@ -135,7 +140,11 @@
 </section>
 
 <section id="contact" data-title="Связь">
-<header class="top"><img src="img/mail.gif" width="200" height="200" alt=""><h1>Связь</h1></header>
+<h1 class="only">Связь, Вась</h1>
+<div class="vasya">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="img/alien-still.gif"><img src="img/alien.gif" width="240" height="240" alt="Серьёзный зелёный инопланетянин поднял палец. Рядом красный телефон."></picture>
+<div><p class="say big-say" id="ping" role="status">Связь, Вась.</p><button type="button" id="check">Проверить связь</button></div>
+</div>
 <table class="grid" id="contacts"><caption>Куда писать</caption><tbody></tbody></table>
 <div class="pipe" role="separator"></div>
 <h2 id="banner">Наша кнопка</h2>
@@ -157,7 +166,7 @@
 </footer>
 </div>
 <div class="status" id="status" aria-hidden="true"><span id="msgline">Готово</span><span class="lamp"></span></div>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
