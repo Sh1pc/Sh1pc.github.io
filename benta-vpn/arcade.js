@@ -20,7 +20,7 @@
   };
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const bests = {
-    backrooms: () => store.get('maze') && `Лучший побег: ${clock(store.get('maze'))}.`,
+    backrooms: () => store.get('horror') && `Лучший побег: ${clock(store.get('horror'))}.`,
     mines: () => store.get('mines') && `Лучшее время: ${clock(store.get('mines'))}.`,
     pipes: () => store.get('pipes') && `Пройдено уровней: ${store.get('pipes')} из 5.`,
     cabbage: () => store.get('cabbage') && `Дольше всего продержались: ${store.get('cabbage')} с.`,

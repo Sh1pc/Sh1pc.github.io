@@ -134,6 +134,23 @@ address{font-size:17px}
 .cover [hidden]{display:none}
 .cover .keys{font-size:clamp(13px,1.9vw,16px)}
 .cover button{font-size:19px;padding:9px 30px}
+.task{position:absolute;left:1.6%;top:2.4%;margin:0;padding:0;list-style:none;pointer-events:none;color:#fff;font:700 clamp(10px,1.6vw,20px)/1.35 Arial,Helvetica,sans-serif;text-shadow:1px 1px #000,0 0 3px #000}
+.task li::before{content:"□ "}
+.task .ok{color:#6f6;opacity:.7}.task .ok::before{content:"■ "}
+.hint{position:absolute;left:0;right:0;top:56%;margin:0;max-width:none;pointer-events:none;text-align:center;color:#ffd800;font:700 clamp(12px,2vw,24px)/1.2 Arial,Helvetica,sans-serif;text-shadow:1px 1px #000,0 0 4px #000}
+.card{position:absolute;inset:0 0 20% 0;display:grid;place-content:center;justify-items:center;gap:8px;pointer-events:none;color:#fff;text-align:center}
+.card[hidden],.keypad[hidden]{display:none}
+.card b{font:700 clamp(14px,2.4vw,22px)/1 Arial,Helvetica,sans-serif;color:#c00}
+.card span{font-size:clamp(28px,6.4vw,62px);line-height:1;font-weight:700}
+.card i{font-size:clamp(14px,2.2vw,20px);color:#aaa}
+.keypad{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--grey);border:3px outset #eee;padding:8px;width:min(250px,60%)}
+.keypad p{margin:0 0 6px;font:700 15px/1.2 Arial,Helvetica,sans-serif;text-align:center}
+.keypad #typed{background:#200;color:#f33;border:2px inset #ddd;font-size:22px;padding:4px}
+.keypad div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.keypad button{padding:0;min-height:36px;font-size:17px}.keypad button:last-child{grid-column:span 2;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:5px}
+.acts button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:8px 10px;font-size:14px;min-height:44px}
+@media(hover:hover) and (pointer:fine){.acts{display:none}}
 .go2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .game .screen{overflow:hidden}
 html.stuck{overflow:hidden}
@@ -144,8 +161,10 @@ html.stuck{overflow:hidden}
 .game.full .panel{width:100%;padding:8px}
 .game.full .ways .btn{display:none}
 .game.full.mouse .panel{display:none}
-@media(orientation:landscape){.game.full .panel{position:absolute;inset:auto 0 calc(20.4dvh + 8px) 0;padding:0 10px;opacity:.72}.game.full .ways{position:fixed;top:6px;right:8px}.game.full .toast{top:17%}}
+@media(max-height:500px){.game .cover{gap:4px;padding:4px 8px}.game .cover h2{font-size:26px}.game .cover p{font-size:13px}.game .cover .warn{font-size:12px;padding:2px 6px}.game .cover .keys{display:none}.game .cover button{font-size:15px;padding:4px 16px;min-height:36px}#game.full:not(.mouse) .toast{bottom:auto;top:22%;max-width:56%}}
+@media(orientation:landscape){.game.full .panel{position:absolute;inset:auto 0 calc(20.4dvh + 8px) 0;padding:0 10px;opacity:.72}.game.full .ways{position:fixed;top:6px;right:8px}.game.full .acts{position:absolute;right:10px;bottom:0;max-width:230px;justify-content:flex-end}}
 .toast{pointer-events:none;position:absolute;left:50%;top:5%;transform:translateX(-50%);margin:0;background:#000060;color:#0ff;border:2px solid #5a6ed2;padding:4px 12px;font:700 clamp(13px,2vw,17px)/1.25 Arial,Helvetica,sans-serif;text-align:center;width:max-content;max-width:92%}
+#game .toast{top:auto;bottom:24%}
 .toast:empty{display:none}
 .game .panel{align-items:center}
 .pad{display:flex;gap:5px}
@@ -187,7 +206,7 @@ body{font-size:18px;background-image:none;background-color:var(--grey)}
 .top{gap:10px}.top img{width:120px;height:120px}
 .grid td,.grid th{padding:6px 6px;font-size:16px}
 .applet{padding:5px}
-.pad{width:100%}.pad button{flex:1;height:60px}.ways button,.ways .btn{padding:8px 11px;font-size:14px}
+.pad,.acts{width:100%}.acts button{flex:1 0 28%;min-height:50px}.pad button{flex:1;height:60px}.ways button,.ways .btn{padding:8px 11px;font-size:14px}
 .game{max-width:none}
 .cover{gap:5px;padding:6px 8px}.cover button{font-size:16px;padding:6px 24px;min-height:40px}.cover p{font-size:14px}.cover .warn{font-size:13px;padding:3px 6px}.cover .keys{display:none}
 .lab{grid-template-columns:minmax(0,1fr)}
