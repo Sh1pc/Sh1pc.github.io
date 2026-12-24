@@ -15,15 +15,16 @@ function route() {
   let key = parts[0], sec = null;
   if (key === 't') { key = 't/' + parts[1]; sec = parts[2]; }
   if (key === 'exam') key = 'exam/' + parts[1];
+  if (key === 'hard' && parts[1]) sec = 'hard-' + parts[1];
   let v = views.find(x => x.dataset.view === key) || views[0];
   views.forEach(x => (x.hidden = x !== v));
   document.body.classList.toggle('on-home', v.dataset.view === 'home');
-  $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === key || (key.startsWith('t/') && a.dataset.nav === 'topics') || (key.startsWith('exam/') && a.dataset.nav === 'exams')));
+  $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === key || (key.startsWith('t/') && a.dataset.nav === 'topics') || (key.startsWith('exam/') && a.dataset.nav === (v.classList.contains('hardx') ? 'hard' : 'exams')) || (key === 'past' && a.dataset.nav === 'hard')));
   if (key === 'mistakes') renderMistakes();
   if (key === 'plan' || key === 'topics') renderProgress();
   if (key.startsWith('t/')) document.title = $('h1', v).textContent + ' · Матан';
   else document.title = 'Матан к 26 декабря · DSBA';
-  if (sec) { const el = document.getElementById(`s-${parts[1]}-${sec}`); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' })); }
+  if (sec) { const el = document.getElementById(sec.startsWith('hard-') ? sec : `s-${parts[1]}-${sec}`); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' })); }
   else window.scrollTo(0, 0);
   observeAnims(v);
 }
@@ -56,10 +57,10 @@ function renderProgress() {
     const bar = $('.tc-bar i', c); if (bar) bar.style.width = (all ? 100 * ok / all : 0) + '%';
   });
   $$('.btn-done').forEach(b => { const d = !!S.topics[b.dataset.topic]; b.classList.toggle('done', d); b.textContent = d ? 'Тема пройдена ✓' : 'Отметить тему пройденной'; });
-  $$('.xcard').forEach(c => { const e = S.exams[c.dataset.exam]; $('.xc-s', c).textContent = e && e.done ? `решён: ${e.total ?? 0} / 80` : ''; });
+  $$('.xcard').forEach(c => { const e = S.exams[c.dataset.exam]; $('.xc-s', c).textContent = e && e.done ? `решён: ${e.total ?? 0} / ${c.dataset.max || 80}` : ''; });
   const next = [...$$('.btn-done')].find(b => !S.topics[b.dataset.topic]);
   const cta = $('#cta-start');
-  if (next && doneT) { cta.href = '#t/' + next.dataset.topic; cta.textContent = 'Продолжить: тема ' + next.dataset.topic; }
+  if (cta && next && doneT) { cta.href = '#t/' + next.dataset.topic; cta.textContent = 'Продолжить: тема ' + next.dataset.topic; }
 }
 function renderMistakes() {
   const list = $('#mist-list'); list.innerHTML = '';
@@ -68,9 +69,10 @@ function renderMistakes() {
   bad.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   let last = null;
   bad.forEach(pid => {
-    const src = $(`#main > .topic .pr[data-pid="${pid}"]`); if (!src) return;
-    const tid = pid.split('-')[0];
-    if (tid !== last) { const h = document.createElement('p'); h.className = 'from'; h.innerHTML = `<a href="#t/${tid}">Тема ${tid}. ${$(`#v-t${tid} h1`).textContent}</a>`; list.appendChild(h); last = tid; }
+    const src = $(`#main .pr[data-pid="${pid}"]`); if (!src) return;
+    const hard = pid.startsWith('H');
+    const tid = hard ? 'H' : pid.split('-')[0];
+    if (tid !== last) { const h = document.createElement('p'); h.className = 'from'; h.innerHTML = hard ? '<a href="#hard">Хард-задачи</a>' : `<a href="#t/${tid}">Тема ${tid}. ${$(`#v-t${tid} h1`).textContent}</a>`; list.appendChild(h); last = tid; }
     const cl = src.cloneNode(true); cl.querySelector('details')?.removeAttribute('open'); list.appendChild(cl);
   });
   paintProbs();
@@ -111,13 +113,27 @@ document.addEventListener('submit', e => {
   $('.qz-e', q).hidden = false;
 });
 
+const EXAM_AT = Date.UTC(2026, 11, 26, 10, 0);
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+function mskDate() { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Moscow' }); } catch (e) { return new Date().toISOString().slice(0, 10); } }
 function countdown() {
   const el = $('#countdown'); if (!el) return;
-  const now = new Date(); const ex = new Date(2026, 11, 26);
-  const d = Math.ceil((ex - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-  if (d > 0) el.innerHTML = `до экзамена<b>${d} ${d === 1 ? 'день' : d < 5 ? 'дня' : 'дней'}</b>`;
-  else if (d === 0) el.innerHTML = `экзамен<b>сегодня</b>`;
-  else el.innerHTML = '';
+  const paint = () => {
+    const ms = EXAM_AT - Date.now();
+    if (ms <= 0) { el.innerHTML = ms > -72e5 ? 'экзамен<b>идёт</b>' : ''; return; }
+    const hT = Math.floor(ms / 36e5), d = Math.floor(hT / 24), h = hT % 24;
+    el.innerHTML = `до экзамена<b>${d ? `${d} ${plural(d, 'день', 'дня', 'дней')} ` : ''}${h} ${plural(h, 'час', 'часа', 'часов')}</b><small>сб, 26 декабря, 13:00</small>`;
+  };
+  paint(); setInterval(paint, 6e4);
+}
+function today() {
+  const d = mskDate();
+  const days = $$('[data-date]');
+  if (!days.length) return;
+  const keys = [...new Set(days.map(x => x.dataset.date))];
+  const k = keys.includes(d) ? d : d < keys[0] ? keys[0] : keys[keys.length - 1];
+  days.forEach(x => x.classList.toggle('is-today', x.dataset.date === k));
+  $$('.today-card').forEach(x => (x.hidden = x.dataset.date !== k));
 }
 
 function heroParallax() {
@@ -175,7 +191,7 @@ function initExam(sec) {
     inputs.forEach((inp, i) => { let v = Math.max(0, Math.min(+inp.dataset.max, +inp.value || 0)); if (inp.value !== '') { sc[i] = v; } t += v; });
     st.scores = sc; st.total = t; save();
     $('.tot', sec).textContent = t;
-    const p = t / 80;
+    const p = t / (+sec.dataset.max || 80);
     $('.grade', sec).textContent = p >= 0.8 ? 'Сильный результат. Перерешай то, где потерял баллы, и отдыхай.' : p >= 0.6 ? 'Хорошая база. Открой темы задач, где меньше половины баллов.' : p >= 0.4 ? 'Есть над чем поработать: начни с № 6 и № 2a, они дают 30 баллов.' : 'Пройди темы по плану и попробуй другой вариант.';
     renderProgress();
   };
@@ -564,6 +580,9 @@ const GR = {
   graphA: { f: x => (x * x - 3) / (x - 2), xr: [-6, 10], yr: [-8, 14], va: [2], ob: [1, 2], z: [[-1.732, 0], [1.732, 0]], ex: [[1, 2, 'max'], [3, 6, 'min']], inf: [], grid: 2 },
   graphB: { f: x => x * Math.exp(1 / x), xr: [-5, 6], yr: [-5, 9], va: [0], ob: [1, 1], z: [], ex: [[1, Math.E, 'min']], inf: [], holes: [[0, 0]], grid: 1 },
   graphC: { f: x => x ** 3 / (x - 1) ** 2, xr: [-5, 9], yr: [-6, 16], va: [1], ob: [1, 2], z: [[0, 0]], ex: [[3, 6.75, 'min']], inf: [[0, 0]], grid: 2 },
+  graphX: { f: x => Math.cbrt(x * x * (x - 3)), xr: [-4, 7], yr: [-4, 6], va: [], obs: [[1, -1, -4, 7]], z: [[0, 0], [3, 0]], ex: [[0, 0, 'max'], [2, -1.587, 'min']], inf: [[3, 0]], grid: 1 },
+  graphY: { f: x => x - 2 * Math.atan(x), xr: [-7, 7], yr: [-5, 5], va: [], obs: [[1, Math.PI, -7, 1.6], [1, -Math.PI, -1.6, 7]], z: [[-2.331, 0], [0, 0], [2.331, 0]], ex: [[-1, 0.571, 'max'], [1, -0.571, 'min']], inf: [[0, 0]], grid: 1 },
+  graphZ: { f: x => Math.abs(x) > 1 ? (x * x + 1) / Math.sqrt(x * x - 1) : NaN, xr: [-6, 6], yr: [-1, 9], va: [-1, 1], obs: [[-1, 0, -6, -1], [1, 0, 1, 6]], z: [], ex: [[-1.732, 2.828, 'min'], [1.732, 2.828, 'min']], inf: [], grid: 1 },
 };
 function graphAnim(fig, g) {
   const o = canvasIn(fig, 0.62);
@@ -579,7 +598,7 @@ function graphAnim(fig, g) {
   function draw() {
     o.fit(); const P = plane(o, g.xr, g.yr); P.clear(); P.grid(g.grid);
     g.va.forEach(v => P.seg(v, g.yr[0], v, g.yr[1], C.sky, 2, [8, 6]));
-    if (g.ob) P.seg(g.xr[0], g.ob[0] * g.xr[0] + g.ob[1], g.xr[1], g.ob[0] * g.xr[1] + g.ob[1], C.sky, 2, [8, 6]);
+    (g.obs || (g.ob ? [[g.ob[0], g.ob[1], g.xr[0], g.xr[1]]] : [])).forEach(a => P.seg(a[2], a[0] * a[2] + a[1], a[3], a[0] * a[3] + a[1], C.sky, 2, [8, 6]));
     if (s >= 1) g.z.forEach(z => P.dot(z[0], z[1], 6, C.cream));
     if (s >= 2) g.ex.forEach(e => { P.dot(e[0], e[1], 7, C.amber); P.text(`${e[2]} (${+e[0].toFixed(2)}; ${+e[1].toFixed(2)})`, e[0], e[1] + (g.yr[1] - g.yr[0]) * (e[2] === 'max' ? 0.05 : -0.07), C.amber, 'center', 12); });
     if (s >= 3) g.inf.forEach(i => P.dot(i[0], i[1], 6, C.green));
@@ -601,5 +620,5 @@ function observeAnims(scope) {
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => $$('figure.anim').forEach(f => f._draw && f.offsetParent && f._draw()), 150); });
 
 $$('.view.exam').forEach(initExam);
-paintProbs(); renderProgress(); countdown(); heroParallax(); route();
+paintProbs(); renderProgress(); countdown(); today(); heroParallax(); route();
 })();
