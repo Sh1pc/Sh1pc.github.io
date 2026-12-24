@@ -352,6 +352,7 @@ a.on-dark{color:#ffd2b0}
   .ec-r .em{grid-template-columns:54px 1fr auto;padding:12px 12px 4px;gap:12px}
   .em-go{padding:0 12px 12px 78px}
   .plan-more{margin-top:-40px}
+  .t-img-hard::before{width:100%}
 }
 
 @media (prefers-reduced-motion:reduce){
