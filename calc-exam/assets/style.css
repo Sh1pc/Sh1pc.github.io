@@ -17,6 +17,7 @@
   --display:Unbounded,"Arial Black",sans-serif;--body:Manrope,system-ui,sans-serif;--mono:JBM,ui-monospace,monospace;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17.5px/1.62 var(--body);overflow-x:hidden}
 a{color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px}
