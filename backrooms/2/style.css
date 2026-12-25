@@ -70,3 +70,14 @@ h2 { font: 900 clamp(2.6rem, 6vw, 5.4rem)/.86 XC, Impact, sans-serif; text-trans
 .leg b { color: var(--bone); }
 @media (max-width: 900px) { .keys { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#items { position: absolute; right: 2.2vw; bottom: 3.4vh; display: flex; gap: 1.4rem; font-size: 1.05rem; text-shadow: 0 1px 6px #000, 0 0 2px #000; }
+#items b { font: 800 1.6rem/1 XC, Impact, sans-serif; color: var(--wall); margin-left: .2em; }
+.sheetp { background: #d9cda8; color: #2a2114; padding: 2.4rem 2.6rem 2.8rem; max-width: 560px; transform: rotate(-.8deg); box-shadow: 0 20px 60px rgba(0, 0, 0, .7), inset 0 0 60px rgba(90, 60, 10, .35); }
+.sheetp h3 { font: 800 1.7rem/1 XC, Impact, sans-serif; margin-bottom: .9rem; }
+.sheetp p { font-size: 1.4rem; line-height: 1.4; }
+.odd { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin-bottom: 1.4rem; }
+.odd figure > * { width: 100%; }
+.odd img, .odd div { aspect-ratio: 16/9; background: #17130b; display: block; border: 4px solid #e9dfc4; }
+.odd div { border-color: #3a3018; }
+.odd figcaption { font-size: .98rem; color: var(--dim); margin-top: .3rem; }
+.nt { margin: .5rem 0; font-size: 1.08rem !important; }
