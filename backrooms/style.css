@@ -18,8 +18,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 button:focus-visible, a:focus-visible { outline: 3px solid var(--wall); outline-offset: 3px; }
 #page { position: relative; }
 .play #page { display: none; }
-.hero { height: 100vh; min-height: 560px; padding: 0 4vw 5vh; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(0deg, rgba(11, 9, 6, .93) 0, rgba(11, 9, 6, .55) 32%, transparent 62%); }
-h1 { font: 900 min(20vw, 38vh)/.74 XC, Impact, sans-serif; letter-spacing: -.012em; text-transform: uppercase; color: var(--bone); margin: 0 0 .13em -.03em; white-space: nowrap; text-shadow: 0 .02em .12em rgba(0, 0, 0, .55); }
+.hero { height: 100vh; min-height: 560px; padding: 0 4vw 5vh; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(0deg, rgba(11, 9, 6, .9) 0, rgba(11, 9, 6, .5) 20%, transparent 40%); }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .enter { display: flex; align-items: center; gap: 2.2rem; flex-wrap: wrap; }
 .enter p { max-width: 24em; font-size: 1.25rem; line-height: 1.35; }
 .acts { display: flex; gap: .8rem; }

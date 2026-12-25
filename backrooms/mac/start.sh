@@ -2,7 +2,7 @@
 set -e
 [ "$(uname)" = Darwin ] || { echo "Это версия только для Mac"; exit 1; }
 U="${UGOL_URL:-https://sh1pc.github.io/backrooms/mac}"
-A="$HOME/Applications/Из-за угла.app"
+A="$HOME/Applications/Backrooms.app"
 T="$(mktemp -d)"
 echo "Скачиваю игру"
 curl -fsSL "$U/ugol" -o "$T/ugol"
@@ -14,8 +14,8 @@ cat > "$A/Contents/Info.plist" <<'P'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>Из-за угла</string>
-<key>CFBundleDisplayName</key><string>Из-за угла</string>
+<key>CFBundleName</key><string>Backrooms</string>
+<key>CFBundleDisplayName</key><string>Backrooms</string>
 <key>CFBundleIdentifier</key><string>io.github.sh1pc.ugol</string>
 <key>CFBundleExecutable</key><string>ugol</string>
 <key>CFBundleIconFile</key><string>ugol</string>
