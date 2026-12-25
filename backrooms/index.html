@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Перепланировка: игра в Backrooms, где можно ломать и строить</title>
+<meta name="description" content="Хоррор-песочница в браузере. Ломай стены Закулисья, строй убежище, тяни кабель к лифту и переживи отбой.">
+<meta name="theme-color" content="#14100a">
+<meta property="og:title" content="Перепланировка">
+<meta property="og:description" content="Backrooms, где можно ломать стены и строить свои.">
+<meta property="og:image" content="https://sh1pc.github.io/backrooms/img/cover.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1798223382">
+</head>
+<body class="cover">
+<div id="stage"><canvas id="cv" tabindex="0" aria-label="Игра Перепланировка"></canvas></div>
+
+<main id="page">
+  <section class="hero">
+    <h1>Перепланировка</h1>
+    <div class="enter">
+      <p>Backrooms, где можно ломать стены и строить свои.</p>
+      <div class="acts">
+        <button id="play" class="big" disabled>Загружаю</button>
+        <button id="again" class="mid" hidden>Начать заново</button>
+        <button id="calm" class="mid" disabled>Только строить</button>
+      </div>
+      <small>Здесь темно, громко и бывают резкие крики. Звук можно выключить в паузе.</small>
+    </div>
+    <a class="down" href="#how">Что здесь делать</a>
+  </section>
+  <section id="how" class="how">
+    <h2>Что здесь делать</h2>
+    <div class="cols">
+      <p><b>Ломать.</b> Почти всё вокруг разбирается: стены, пол, потолок, мебель. Из этого же и строишь.</p>
+      <p><b>Строить.</b> Убежище со светом и дверью, мосты, лазы, ловушки, турели, электричество и трубы.</p>
+      <p><b>Пережить отбой.</b> Каждые пять минут свет гаснет, и жильцы идут искать тебя.</p>
+      <p><b>Спускаться.</b> Лифт едет, если дать ему ток и удержать его, пока он не приедет.</p>
+    </div>
+    <div class="cols keys2">
+      <p><b>Компьютер.</b> WASD и мышь. Левая кнопка ломает и бьёт, правая ставит блок, E открывает, F включает фонарик, M показывает план.</p>
+      <p><b>Телефон.</b> Левый круг ведёт, правая часть экрана смотрит, кнопки «Бить» и «Ставить» делают остальное.</p>
+    </div>
+  </section>
+</main>
+
+<div id="hud" hidden>
+  <div id="quest"><b></b><i></i></div>
+  <div id="clock"><canvas id="mini" width="132" height="132"></canvas><b></b><span></span></div>
+  <div id="cross"></div>
+  <div id="prompt"></div>
+  <div id="toast" role="status"></div>
+  <div id="feed"></div>
+  <div id="bars">
+    <div class="bar hp"><span>жизнь</span><i></i></div>
+    <div class="bar mind"><span>рассудок</span><i></i></div>
+    <div class="bar bat"><span>фонарь</span><i></i></div>
+    <div class="stam"><i></i></div>
+  </div>
+  <div id="name"></div>
+  <div id="hot"></div>
+  <div id="card"></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button data-t="hit" class="t hit">Бить</button>
+  <button data-t="put" class="t put">Ставить</button>
+  <button data-t="jump" class="t jump">Прыжок</button>
+  <button data-t="crouch" class="t crouch">Сесть</button>
+  <button data-t="lamp" class="t lamp">Фонарь</button>
+  <button data-t="bag" class="t bag">Сумка</button>
+  <button data-t="map" class="t map">План</button>
+  <button data-t="menu" class="t menu">Пауза</button>
+</div>
+
+<div id="panel" hidden></div>
+<div id="flash"></div>
+<script type="module" src="game.js?v=1798223382"></script>
+</body>
+</html>
