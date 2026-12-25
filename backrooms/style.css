@@ -86,3 +86,7 @@ h2 { font: 900 clamp(2.6rem, 6vw, 5.4rem)/.86 XC, Impact, sans-serif; text-trans
 #items .bt i.f { background: var(--wall); }
 #items .bt.low i.f { background: var(--red); }
 #items .bt b { margin-left: .4em; }
+.off #stage { background: #0b0906 url(img/cover.jpg) center/cover no-repeat; }
+.off #cv { opacity: 0; }
+.off .enter p { max-width: 38em; }
+.off #warn { color: var(--bone); opacity: .8; font-size: 1rem; }
