@@ -81,3 +81,8 @@ h2 { font: 900 clamp(2.6rem, 6vw, 5.4rem)/.86 XC, Impact, sans-serif; text-trans
 .odd div { border-color: #3a3018; }
 .odd figcaption { font-size: .98rem; color: var(--dim); margin-top: .3rem; }
 .nt { margin: .5rem 0; font-size: 1.08rem !important; }
+#items .bt em { display: inline-flex; gap: 3px; margin-left: .35em; vertical-align: .02em; }
+#items .bt i { width: 7px; height: 15px; background: rgba(233, 223, 196, .2); }
+#items .bt i.f { background: var(--wall); }
+#items .bt.low i.f { background: var(--red); }
+#items .bt b { margin-left: .4em; }
