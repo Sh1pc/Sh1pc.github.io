@@ -10,13 +10,14 @@
 <meta property="og:description" content="Огромный этаж Закулисья и четыре чудовища.">
 <meta property="og:image" content="https://sh1pc.github.io/backrooms/img/cover.jpg">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=1798230743">
+<link rel="stylesheet" href="style.css?v=1798231142">
 </head>
 <body>
 <div id="stage"><canvas id="cv" tabindex="0" aria-label="Игра Backrooms"></canvas></div>
 <main id="page">
   <section class="hero">
     <h1>Backrooms</h1>
+    <div id="why" hidden></div>
     <div class="enter">
       <p>Огромный этаж Закулисья. Ты здесь не один.</p>
       <div class="acts">
@@ -51,6 +52,9 @@
   <div id="stam"><i></i></div>
 </div>
 <div id="panel" hidden></div>
-<script type="module" src="game.js?v=1798230743"></script>
+<script src="why.js?v=1798231142"></script>
+<script nomodule>window.why && why.show(null, 'old')</script>
+<script type="module" src="game.js?v=1798231142"></script>
+<noscript><style>.enter{display:none}</style><p class="nojs">Игре нужен JavaScript, а в этом браузере он выключен. Включи его в настройках сайта и обнови страницу.</p></noscript>
 </body>
 </html>
