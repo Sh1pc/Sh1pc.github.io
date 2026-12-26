@@ -10,7 +10,7 @@
 <meta property="og:description" content="Огромные этажи Закулисья, каждый раз другие.">
 <meta property="og:image" content="https://sh1pc.github.io/backrooms/img/cover.jpg">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=1798291578">
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
 <div id="stage"><canvas id="cv" tabindex="0" aria-label="Игра Backrooms"></canvas></div>
@@ -23,8 +23,9 @@
       <div class="acts">
         <button id="play" class="big" disabled>Загружаю</button>
         <button id="again" class="mid" hidden>Начать заново</button>
+        <button id="sets" class="mid">Настройки</button>
       </div>
-      <div id="pick"><span>Начать с этажа</span><button data-f="hall">Залы</button><button data-f="off">Офисы</button></div>
+      <div id="pick"><span>Начать с этажа</span><button data-f="hall">Залы</button><button data-f="off">Офисы</button><button data-f="gar">Оранжерея</button></div>
       <small id="warn">Для ноутбука, лучше в наушниках. Здесь темно, громко и бывают резкие крики.</small>
     </div>
   </section>
@@ -54,9 +55,9 @@
 </div>
 <div id="floor" class="off"></div>
 <div id="panel" hidden></div>
-<script src="why.js?v=1798291578"></script>
+<script src="why.js?v=1"></script>
 <script nomodule>window.why && why.show(null, 'old')</script>
-<script type="module" src="game.js?v=1798291578"></script>
+<script type="module" src="game.js?v=1"></script>
 <noscript><style>.enter{display:none}</style><p class="nojs">Игре нужен JavaScript, а в этом браузере он выключен. Включи его в настройках сайта и обнови страницу.</p></noscript>
 </body>
 </html>
