@@ -1,5 +1,5 @@
 {
- "version": "2026.1227.112",
+ "version": "2026.1227.146",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "d8ac32101dd19ee705734978749b00b742034f29aa66e73a36221f7f3e8bfbb8",
-   "size": 1213292
+   "sha": "bdfd829054e623ec124e39e3c5576d3b70e68ce8ce7fa18e2d747ac0286ecf46",
+   "size": 1238155
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -53,6 +53,18 @@
   "img/arms.bin": {
    "sha": "202657668a4000e3e59bd25ce731971a82345a12dd556ead36a5ba399a444396",
    "size": 1024600
+  },
+  "img/axe_c.webp": {
+   "sha": "9d6c66c6141320341f0fbf67d5818e8970abe6b782f4d84905290c646af421d8",
+   "size": 159306
+  },
+  "img/axe_m.webp": {
+   "sha": "6f9b6bbcd71b3a20e76d42e998e195e42212afd650d4b20694e895a20d2de6ec",
+   "size": 79624
+  },
+  "img/axe_n.webp": {
+   "sha": "dd75c8f3070ce328acb6607812143c3016c2fa7e10aea1dc3304bf7d06ac8bb2",
+   "size": 339336
   },
   "img/b.webp": {
    "sha": "b8e8edfd3ac2f990ae87f8322d283778b425748caacef61531098a5d4b01783e",
@@ -86,6 +98,18 @@
    "sha": "234b250178284fe2aa6ef616df14cf04beb94289c567969289d87f8c1bdf9f10",
    "size": 2847558
   },
+  "img/g_axe.bin": {
+   "sha": "f97f2f6db402546d6da6196a288f9f49eec73dfece7efde0a366179312441e8b",
+   "size": 469660
+  },
+  "img/g_shell.bin": {
+   "sha": "3cbdd17e042dc01b16a0581402a3ecc9dd81e7993d4e3c8f62ec8f311fb79844",
+   "size": 308496
+  },
+  "img/g_tubeg.bin": {
+   "sha": "7a7e80f98ab22f2228897c7d39f218d04e11c03bff97924dad79340c66703b73",
+   "size": 942080
+  },
   "img/gar.bin": {
    "sha": "0bc2ad8a73c2f938161ea06c33d090e7dd311b1979f687fd9075ffcc0736425d",
    "size": 4806568
@@ -101,6 +125,22 @@
   "img/h_off.webp": {
    "sha": "6953222c9302e7b9b892fa39d663dba9db42315027b9c0c8169faaf0e5926f9d",
    "size": 1151670
+  },
+  "img/hand_c.webp": {
+   "sha": "ab566d896d71dd704937ea17b84a5d8a2529f85efb4851e56052c3cd004db080",
+   "size": 86954
+  },
+  "img/hand_m.webp": {
+   "sha": "862e2768ff7c18861764e4cb4b11da37ab5608f1de3a5cd70dde874ebbb906b2",
+   "size": 45472
+  },
+  "img/hand_n.webp": {
+   "sha": "216d854fba3aa86a15849eecad0be8094aaec942b7cbd3c14486671418509d23",
+   "size": 409256
+  },
+  "img/hands.bin": {
+   "sha": "bed1fcc6115ac8513417808707407e9c8cf2963b201c796d75142e55b4269fdc",
+   "size": 803404
   },
   "img/hide.webp": {
    "sha": "5412242edf389477c45f3df169c7d21d8de828a82f3acb3a1929000b8162ad58",
@@ -182,13 +222,53 @@
    "sha": "231ee448f50f9b24ac00b1811649ba656160ab6d2b27dd84ef85da018f65bebe",
    "size": 5820256
   },
+  "img/shell_c.webp": {
+   "sha": "d8fa2830b13fd7ce702ccc773c338923448645db4cd5a32905b2ba1b10a736bf",
+   "size": 99966
+  },
+  "img/shell_m.webp": {
+   "sha": "1f14fb57aea3dbc0db31995dd2cd47b7cfff096a2f10409e40cb3d0075c70660",
+   "size": 60596
+  },
+  "img/shell_n.webp": {
+   "sha": "ca7e2a6eacf12ffbd54dcc7d27e0b4776ec01b7692c98309708af9a9476772cb",
+   "size": 170806
+  },
+  "img/sleeve.bin": {
+   "sha": "5742353f50475b4a16e0c9e5b9cd9057805b4ffc6705974b46ffd086cfb7d744",
+   "size": 346872
+  },
+  "img/sleeve_c.webp": {
+   "sha": "549815bae08ebc6587e470206148786df61f00c220357a7b9a5ef7068121bc9f",
+   "size": 57400
+  },
+  "img/sleeve_m.webp": {
+   "sha": "a1cc4081d959f8c5521e32ca9c9818d544e6214f040cd65bc43a3bb5df4faffb",
+   "size": 58936
+  },
+  "img/sleeve_n.webp": {
+   "sha": "bcf3824145897374a74996f31cb079c5b196e3f099a0d94411fd6cf5c1a50c15",
+   "size": 644266
+  },
   "img/snd.bin": {
-   "sha": "ef97edd46f4bbd9623426fc43d8704d9cfff212e52945bdf36dcac63db41efd0",
-   "size": 507868
+   "sha": "315dd8495b094c124753f128b1ae1511f79607b9122041bc1b6f90f8a749aec3",
+   "size": 1575351
   },
   "img/spider.bin": {
    "sha": "81482eab1a8fae010befba7c43d7d3825c719f90ce627ac495decb1760623de3",
    "size": 5129668
+  },
+  "img/tubeg_c.webp": {
+   "sha": "6e6adc1c5bcdcbb76cfff79709b27ca49b1ca541437dd8ca21d2f09243b082ae",
+   "size": 400582
+  },
+  "img/tubeg_m.webp": {
+   "sha": "eb0736a91405a6cc4cf2af34b9e59f522c333977017543af2e23b2e6fa934cfc",
+   "size": 235274
+  },
+  "img/tubeg_n.webp": {
+   "sha": "c9f441fa95678b5f484734335660bff772da434184f25e1e27d7175b9d7414c3",
+   "size": 765892
   },
   "img/vine.bin": {
    "sha": "2ae306230a8f8121ce191463e33a4836ae5ed7b37c1f400c2093870762f9ee21",
