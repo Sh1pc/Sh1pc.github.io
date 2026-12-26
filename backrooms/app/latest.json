@@ -1,5 +1,5 @@
 {
- "version": "2026.1227.103",
+ "version": "2026.1227.112",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "35c29d83cb2ca5627cea6935b576a14b8af6f69eed64f4a9f74c76c92c4a3d7a",
-   "size": 1212881
+   "sha": "d8ac32101dd19ee705734978749b00b742034f29aa66e73a36221f7f3e8bfbb8",
+   "size": 1213292
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
