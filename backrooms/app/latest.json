@@ -1,5 +1,5 @@
 {
- "version": "2026.1226.2337",
+ "version": "2026.1227.20",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "014b22b2d4b517851807038d9c0af2aee2e05ef713678da1301d33f22a6ef481",
-   "size": 1125563
+   "sha": "b92a6e0c43f38512c977a512da1663c02cf5a09f405f554520f818e160fb31b6",
+   "size": 1139905
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -71,8 +71,8 @@
    "size": 3481036
   },
   "img/bloom.bin": {
-   "sha": "63493c99758a652794f66f2cdc4ac41da7a62fce04e9b39e0fcbfea99d1bbc0b",
-   "size": 1323904
+   "sha": "4c1129789753113b73c8b0afc15f0f6a5197a7211193cb90a1c95c66f84fe789",
+   "size": 4231036
   },
   "img/cover.jpg": {
    "sha": "5acf802b3863038134921e3b887ef132581e62f040d23e6d5c5cc2cc2e4e0c19",
@@ -103,8 +103,8 @@
    "size": 1151670
   },
   "img/hide.webp": {
-   "sha": "8ccf9d238b8dc5ca46f0275c8626d6d35d81bf4b5097a6d36ca5a99df63e1887",
-   "size": 725052
+   "sha": "5412242edf389477c45f3df169c7d21d8de828a82f3acb3a1929000b8162ad58",
+   "size": 1112304
   },
   "img/icon.png": {
    "sha": "2fc21e59f0c884ebfdd58600db3ca3b562bd7d3284cd409bb02f2a06359176cb",
@@ -167,12 +167,12 @@
    "size": 2226156
   },
   "img/over.bin": {
-   "sha": "fc7fc861286e2d25a7ad595ed88a2d87a9d4d4ed6c14474c98e91ca7000aae33",
-   "size": 970760
+   "sha": "c0abc36f51e8ff90b892b2df5871e0cf627f529a66d88780ee774e356fbaee3b",
+   "size": 3106052
   },
   "img/pool.bin": {
-   "sha": "6764988fb5c882ce2f2360567da8940394d1f1b73b3dd1d05f9d07bd55b5cc03",
-   "size": 1587848
+   "sha": "aa1cf33683474e5180e6e3a05bc12aa158b6230f7e0a0500b91b179aa1b27ada",
+   "size": 3974932
   },
   "img/props.bin": {
    "sha": "92f31c054e2188c5cd5344ecaea094fb575b90f7b9368292c081ea837666876e",
