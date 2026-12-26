@@ -112,3 +112,10 @@ h2 { font: 900 clamp(2.6rem, 6vw, 5.4rem)/.86 XC, Impact, sans-serif; text-trans
 #floor.off{opacity:0;pointer-events:none}
 #floor p{margin:0 0 6px;font-size:22px;color:#b9a56a}
 #floor h2{margin:0;font-size:clamp(64px,11vw,170px);line-height:.95}
+.get { margin-top: 1.6rem; font-size: 1.05rem; color: #cfc4a4; }
+.get p a { display: inline-block; margin: .3rem 0 .3rem .5rem; padding: .3rem .85rem; border: 1px solid rgba(201, 169, 79, .5); color: var(--bone); text-decoration: none; }
+.get p a:hover, .get p a:focus-visible { background: var(--wall); color: #14100a; }
+.get small, .get small a { color: var(--dim); font-size: .85rem; }
+.play .get { display: none; }
+.first { padding-top: 0; }
+.first dl { font-size: 1.05rem; }
