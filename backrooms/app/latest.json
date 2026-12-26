@@ -1,5 +1,5 @@
 {
- "version": "2026.1226.2110",
+ "version": "2026.1226.2142",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "4ac9f45c20cfa4ea39bf8721c426085b65129c020e4072bad0f43e2bbe6fbae1",
-   "size": 962696
+   "sha": "7ea3f1625ed36e7eb3f257dd8985d09b396dad43f32edb3a992dbe7b137234a2",
+   "size": 1022071
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -49,6 +49,10 @@
   "img/a_off.webp": {
    "sha": "a62940ede5f86e5fc0c01d951fe2a1f6084a443bc5b4e38526a6f65a4be8eb83",
    "size": 504008
+  },
+  "img/arms.bin": {
+   "sha": "202657668a4000e3e59bd25ce731971a82345a12dd556ead36a5ba399a444396",
+   "size": 1024600
   },
   "img/b.webp": {
    "sha": "b8e8edfd3ac2f990ae87f8322d283778b425748caacef61531098a5d4b01783e",
@@ -154,6 +158,10 @@
    "sha": "92f31c054e2188c5cd5344ecaea094fb575b90f7b9368292c081ea837666876e",
    "size": 471528
   },
+  "img/roots.bin": {
+   "sha": "1177024739850d83b014a1f4b31c5dad6caf788145b129f40745b2c12cbc7024",
+   "size": 3115752
+  },
   "img/vine.bin": {
    "sha": "b66dc2fee694bd38f628e4e22cee6356af2df4b669f704291c4aff0a7a24c043",
    "size": 2105540
@@ -163,12 +171,12 @@
    "size": 671324
   },
   "index.html": {
-   "sha": "0d9cdb22227bab3b66e292ae9a74f042ab27b0a4436914fed670e2fe7b168fda",
-   "size": 3510
+   "sha": "413bc240f18535ae2f2326e376c42467794f79bc866e6c65fb12e0c4b9aa1293",
+   "size": 3805
   },
   "style.css": {
-   "sha": "1e9bb0816bc7030b122bb0be5c0cf09f5dd43859607351343a530d63c1bb1810",
-   "size": 12323
+   "sha": "2d69bc04be03a6e7f58be982bed2760042d7b5e4e16d1aa3373dafa61f4d82c3",
+   "size": 13428
   },
   "why.js": {
    "sha": "d9aba6707a0371a3baa1fca6500d5a4264a2822f21c7377369735f6c92b86d0c",
