@@ -105,3 +105,10 @@ h2 { font: 900 clamp(2.6rem, 6vw, 5.4rem)/.86 XC, Impact, sans-serif; text-trans
 #why.c-soft p, #why.c-soft ol { font-size: 1.05rem; margin: .6rem 0; }
 .nojs { position: fixed; left: 4vw; bottom: 8vh; max-width: 30em; font-size: 1.4rem; }
 @media (max-width: 900px) { .off .hero { background: rgba(11, 9, 6, .93); } }
+#pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:16px 0 0;font-size:17px;color:#cfc4a4}
+#pick button{background:none;border:0;border-bottom:1px solid #c8a94c;color:#f0e6c8;font:inherit;padding:4px 0 2px;cursor:pointer}
+#pick button:hover,#pick button:focus-visible{color:#ffd84a;border-color:#ffd84a}
+#floor{position:fixed;inset:0;z-index:30;background:#050403;display:grid;align-content:center;justify-items:center;text-align:center;color:#efe4c4;transition:opacity .9s}
+#floor.off{opacity:0;pointer-events:none}
+#floor p{margin:0 0 6px;font-size:22px;color:#b9a56a}
+#floor h2{margin:0;font-size:clamp(64px,11vw,170px);line-height:.95}
