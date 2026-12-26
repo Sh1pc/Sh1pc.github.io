@@ -1,5 +1,5 @@
 {
- "version": "2026.1226.2142",
+ "version": "2026.1226.2243",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "7ea3f1625ed36e7eb3f257dd8985d09b396dad43f32edb3a992dbe7b137234a2",
-   "size": 1022071
+   "sha": "ec5c5fe2244a6b3990c0c266c3af3dc264d3f1dc82e4e9aba6905784f93c8617",
+   "size": 1102664
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -122,6 +122,14 @@
    "sha": "829a25e537377d850b9eb3ae22f08562ab3568fa59cb46b8b54b68da2bf369ff",
    "size": 735510
   },
+  "img/lm_mix_amb.webp": {
+   "sha": "85a7ffa8fb40097e22d73799af8af2250cca4fabc5d458cc439d7532ed994749",
+   "size": 672518
+  },
+  "img/lm_mix_on.webp": {
+   "sha": "8fc7d9d35158f1374d48918b7fdf2d6d5ce66604d4afe10afdb72a08a7e7fa07",
+   "size": 777436
+  },
   "img/lm_off_amb.webp": {
    "sha": "5238f1c0635b40fb21ed4e801106057d3ca0760ec6eff3e5c045f9f5318fd67f",
    "size": 355132
@@ -138,9 +146,17 @@
    "sha": "f5b5a731d059166318a67e9a43a3ee661aa4c83ef4339a4dc5d13c42d54df977",
    "size": 1735652
   },
+  "img/mix.bin": {
+   "sha": "a1ba4910e0f1b15d191fb54bbc94d466e3965801a28dc1f5c5565d1e32979bfd",
+   "size": 4495352
+  },
   "img/nav.bin": {
    "sha": "56452e94fab434e83fb0b77cbee759f129b17cf89141217d37bcd339ff4eb73d",
    "size": 210452
+  },
+  "img/navk.bin": {
+   "sha": "302cd92010db7051d238616b9472be8ca0cc378d171d9e5ebf7c1851e08c5c6c",
+   "size": 146055
   },
   "img/off.bin": {
    "sha": "da2194557e84ab8540d0100190986bb21b89f1cbacec500eacf8577bfb9c0aa0",
@@ -171,12 +187,12 @@
    "size": 671324
   },
   "index.html": {
-   "sha": "413bc240f18535ae2f2326e376c42467794f79bc866e6c65fb12e0c4b9aa1293",
-   "size": 3805
+   "sha": "180d726bc66ab4781836512970190fdd04d6394018aa8fee981ba7bc343dda15",
+   "size": 4556
   },
   "style.css": {
-   "sha": "2d69bc04be03a6e7f58be982bed2760042d7b5e4e16d1aa3373dafa61f4d82c3",
-   "size": 13428
+   "sha": "66a16252f4a2a040b7a557f03275b10e2cb2457dd04bd8a7da9cf742bc7ea206",
+   "size": 14534
   },
   "why.js": {
    "sha": "d9aba6707a0371a3baa1fca6500d5a4264a2822f21c7377369735f6c92b86d0c",
