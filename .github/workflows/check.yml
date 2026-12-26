@@ -1,0 +1,119 @@
+name: Backrooms на Mac и Windows
+on:
+  push:
+    branches: [downloads]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: backrooms-check
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main, fetch-depth: 30 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Установка
+        shell: pwsh
+        run: |
+          $f = 'backrooms/Backrooms-Windows.exe'
+          (Get-AuthenticodeSignature $f).Status
+          $p = Start-Process $f -ArgumentList '/S' -PassThru -Wait
+          "exit $($p.ExitCode)"
+          Test-Path "$([Environment]::GetFolderPath('Desktop'))\Backrooms.lnk"
+          Test-Path "$env:LOCALAPPDATA\Programs\Backrooms\Backrooms.exe"
+      - name: Прежняя версия
+        shell: bash
+        run: |
+          cd main; git log --format='%h %s' -3 -- backrooms/app/latest.json
+          git log --format=%h -2 -- backrooms/app/latest.json | sed -n 2p > ../prev
+          [ -s ../prev ] && git show "$(cat ../prev):backrooms/app/latest.json" > ../before.json || true
+          node ../backrooms/unpack.mjs backrooms/app backrooms/app/latest.json ../game
+      - name: Настоящее обновление
+        shell: pwsh
+        run: node backrooms/live.mjs "$env:LOCALAPPDATA\Programs\Backrooms\Backrooms.exe" main/backrooms/app before.json
+      - name: Игра
+        if: always()
+        shell: pwsh
+        run: node backrooms/check.mjs "$env:LOCALAPPDATA\Programs\Backrooms\Backrooms.exe" shot
+      - name: Сбои обновления
+        if: always()
+        shell: pwsh
+        run: node backrooms/update.mjs "$env:LOCALAPPDATA\Programs\Backrooms\Backrooms.exe" game
+      - name: Ультра
+        if: always()
+        shell: pwsh
+        run: node backrooms/ultra.mjs "$env:LOCALAPPDATA\Programs\Backrooms\Backrooms.exe" game
+      - name: Удаление
+        if: always()
+        shell: pwsh
+        run: |
+          Start-Sleep 3
+          Start-Process "$env:LOCALAPPDATA\Programs\Backrooms\Uninstall.exe" -ArgumentList '/S' -Wait
+          Start-Sleep 8
+          if (Test-Path "$env:LOCALAPPDATA\Programs\Backrooms") { Get-ChildItem "$env:LOCALAPPDATA\Programs\Backrooms"; exit 1 }
+          'removed'
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, file: Backrooms-Mac-M }
+          - { os: macos-latest, file: Backrooms-Mac-Intel }
+          - { os: macos-15-intel, file: Backrooms-Mac-Intel, bare: 1 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main, fetch-depth: 30 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Распаковка как по двойному щелчку
+        run: |
+          sw_vers; uname -m
+          mkdir -p ~/dl && cp backrooms/${{ matrix.file }}.tar.xz ~/dl/
+          xattr -w com.apple.quarantine "0083;$(printf %x $(date +%s));Safari;" ~/dl/${{ matrix.file }}.tar.xz
+          open ~/dl/${{ matrix.file }}.tar.xz
+          for i in $(seq 90); do [ -x ~/dl/Backrooms.app/Contents/MacOS/Backrooms ] && break; sleep 1; done
+          echo "seconds $i"; sleep 5; xattr ~/dl/Backrooms.app
+      - name: Подпись
+        run: |
+          codesign --verify --deep --strict ~/dl/Backrooms.app && echo 'signature ok'
+          spctl -a -vv ~/dl/Backrooms.app 2>&1 || true
+      - name: Прежняя версия
+        run: |
+          cp -R ~/dl/Backrooms.app ~/run.app && xattr -dr com.apple.quarantine ~/run.app
+          cd main; git log --format=%h -2 -- backrooms/app/latest.json | sed -n 2p > ../prev
+          [ -s ../prev ] && git show "$(cat ../prev):backrooms/app/latest.json" > ../before.json || true
+          node ../backrooms/unpack.mjs backrooms/app backrooms/app/latest.json ../game
+      - name: Программа для Intel на чипе M
+        if: matrix.os == 'macos-latest' && matrix.file == 'Backrooms-Mac-Intel'
+        run: arch -x86_64 /usr/bin/true && lipo -archs ~/run.app/Contents/MacOS/Backrooms
+      - name: Настоящее обновление
+        env: { BARE: '${{ matrix.bare }}' }
+        run: node backrooms/live.mjs ~/run.app/Contents/MacOS/Backrooms main/backrooms/app before.json
+      - name: Игра
+        if: ${{ always() && !matrix.bare }}
+        run: |
+          echo | ~/run.app/Contents/Helpers/motor || true
+          node backrooms/check.mjs ~/run.app/Contents/MacOS/Backrooms shot
+      - name: Сбои обновления
+        if: ${{ always() && !matrix.bare }}
+        run: node backrooms/update.mjs ~/run.app/Contents/MacOS/Backrooms game
+      - name: Ультра
+        if: ${{ always() && !matrix.bare }}
+        run: node backrooms/ultra.mjs ~/run.app/Contents/MacOS/Backrooms game
+      - name: Первое открытие с отметкой из интернета
+        if: always()
+        timeout-minutes: 1
+        run: |
+          pkill -f MacOS/Backrooms || true; sleep 3
+          (open ~/dl/Backrooms.app >/dev/null 2>&1 &)
+          sleep 15; if pgrep -lf 'MacOS/Backrooms'; then echo 'opened'; else echo 'blocked by the system'; fi
