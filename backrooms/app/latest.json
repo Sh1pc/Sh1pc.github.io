@@ -1,5 +1,5 @@
 {
- "version": "2026.1227.20",
+ "version": "2026.1227.103",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "b92a6e0c43f38512c977a512da1663c02cf5a09f405f554520f818e160fb31b6",
-   "size": 1139905
+   "sha": "35c29d83cb2ca5627cea6935b576a14b8af6f69eed64f4a9f74c76c92c4a3d7a",
+   "size": 1212881
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -182,6 +182,14 @@
    "sha": "231ee448f50f9b24ac00b1811649ba656160ab6d2b27dd84ef85da018f65bebe",
    "size": 5820256
   },
+  "img/snd.bin": {
+   "sha": "ef97edd46f4bbd9623426fc43d8704d9cfff212e52945bdf36dcac63db41efd0",
+   "size": 507868
+  },
+  "img/spider.bin": {
+   "sha": "81482eab1a8fae010befba7c43d7d3825c719f90ce627ac495decb1760623de3",
+   "size": 5129668
+  },
   "img/vine.bin": {
    "sha": "2ae306230a8f8121ce191463e33a4836ae5ed7b37c1f400c2093870762f9ee21",
    "size": 8642384
@@ -195,8 +203,8 @@
    "size": 4556
   },
   "style.css": {
-   "sha": "66a16252f4a2a040b7a557f03275b10e2cb2457dd04bd8a7da9cf742bc7ea206",
-   "size": 14534
+   "sha": "cb3ee3a0fe26ef2be46dc8b18c24f628eb537023ee8a26585ed4fde58f007a0b",
+   "size": 14779
   },
   "why.js": {
    "sha": "d9aba6707a0371a3baa1fca6500d5a4264a2822f21c7377369735f6c92b86d0c",
