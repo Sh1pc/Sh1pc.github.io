@@ -1,5 +1,5 @@
 {
- "version": "2026.1227.146",
+ "version": "2026.1227.205",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "bdfd829054e623ec124e39e3c5576d3b70e68ce8ce7fa18e2d747ac0286ecf46",
-   "size": 1238155
+   "sha": "b2a39e45c2e6a7bb8eb1e7748944eb24367435f8f8bf043f3dc2223d813551bf",
+   "size": 1409004
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -222,6 +222,10 @@
    "sha": "231ee448f50f9b24ac00b1811649ba656160ab6d2b27dd84ef85da018f65bebe",
    "size": 5820256
   },
+  "img/ruin.bin": {
+   "sha": "90cfb59d8937ace7d7829bfd35c7e05dcdbaa60f0c4de37a5a19c8c3a7beebe8",
+   "size": 20148409
+  },
   "img/shell_c.webp": {
    "sha": "d8fa2830b13fd7ce702ccc773c338923448645db4cd5a32905b2ba1b10a736bf",
    "size": 99966
@@ -251,8 +255,8 @@
    "size": 644266
   },
   "img/snd.bin": {
-   "sha": "315dd8495b094c124753f128b1ae1511f79607b9122041bc1b6f90f8a749aec3",
-   "size": 1575351
+   "sha": "9fdce3f719d0128f42d740348ab30c8140c6cc12ed087236a81b2b53ddbd9e96",
+   "size": 4408113
   },
   "img/spider.bin": {
    "sha": "81482eab1a8fae010befba7c43d7d3825c719f90ce627ac495decb1760623de3",
