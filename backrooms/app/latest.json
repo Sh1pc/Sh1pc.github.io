@@ -1,5 +1,5 @@
 {
- "version": "2026.1226.2243",
+ "version": "2026.1226.2337",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "ec5c5fe2244a6b3990c0c266c3af3dc264d3f1dc82e4e9aba6905784f93c8617",
-   "size": 1102664
+   "sha": "014b22b2d4b517851807038d9c0af2aee2e05ef713678da1301d33f22a6ef481",
+   "size": 1125563
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -67,8 +67,8 @@
    "size": 1173106
   },
   "img/beast.bin": {
-   "sha": "8effb17fd7e2a593c38a7c6e88a61e80ef4195569931cb0e11d6975b915e4fab",
-   "size": 1146508
+   "sha": "dd5c9295c4bb0e606bcee84f3c1db9ecc97f1ed66793d2eeec26b2de2e5d57e5",
+   "size": 3481036
   },
   "img/bloom.bin": {
    "sha": "63493c99758a652794f66f2cdc4ac41da7a62fce04e9b39e0fcbfea99d1bbc0b",
@@ -101,6 +101,10 @@
   "img/h_off.webp": {
    "sha": "6953222c9302e7b9b892fa39d663dba9db42315027b9c0c8169faaf0e5926f9d",
    "size": 1151670
+  },
+  "img/hide.webp": {
+   "sha": "8ccf9d238b8dc5ca46f0275c8626d6d35d81bf4b5097a6d36ca5a99df63e1887",
+   "size": 725052
   },
   "img/icon.png": {
    "sha": "2fc21e59f0c884ebfdd58600db3ca3b562bd7d3284cd409bb02f2a06359176cb",
@@ -143,8 +147,8 @@
    "size": 768118
   },
   "img/mimic.bin": {
-   "sha": "f5b5a731d059166318a67e9a43a3ee661aa4c83ef4339a4dc5d13c42d54df977",
-   "size": 1735652
+   "sha": "ea045b65d82cbe3abaf9b2c267c1379f194ab58d29ffa911bfe0ed4e908bb401",
+   "size": 3961852
   },
   "img/mix.bin": {
    "sha": "a1ba4910e0f1b15d191fb54bbc94d466e3965801a28dc1f5c5565d1e32979bfd",
@@ -175,16 +179,16 @@
    "size": 471528
   },
   "img/roots.bin": {
-   "sha": "1177024739850d83b014a1f4b31c5dad6caf788145b129f40745b2c12cbc7024",
-   "size": 3115752
+   "sha": "231ee448f50f9b24ac00b1811649ba656160ab6d2b27dd84ef85da018f65bebe",
+   "size": 5820256
   },
   "img/vine.bin": {
-   "sha": "b66dc2fee694bd38f628e4e22cee6356af2df4b669f704291c4aff0a7a24c043",
-   "size": 2105540
+   "sha": "2ae306230a8f8121ce191463e33a4836ae5ed7b37c1f400c2093870762f9ee21",
+   "size": 8642384
   },
   "img/wall.bin": {
-   "sha": "9e1218af4a6f14861a750695be26ad8c941163087a7158d980cf20b52e33e30a",
-   "size": 671324
+   "sha": "6648f666c63a205535e90409520d2740e1e35c7d7d31a94b53184eaf6627a307",
+   "size": 2333556
   },
   "index.html": {
    "sha": "180d726bc66ab4781836512970190fdd04d6394018aa8fee981ba7bc343dda15",
