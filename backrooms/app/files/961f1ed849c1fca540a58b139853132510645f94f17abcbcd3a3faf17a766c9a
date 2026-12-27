@@ -27,7 +27,7 @@
             <button id="play" class="big" disabled>Загружаю</button>
             <button id="again" class="mid" hidden>Начать заново</button>
           </div>
-          <div id="pick"><span>Начать с этажа</span><button data-f="hall">Залы</button><button data-f="off">Офисы</button><button data-f="gar">Оранжерея</button><button data-f="well">Колодец, бой с боссом</button></div>
+          <div id="pick"><span>Начать с этажа</span><button data-f="hall">Залы</button><button data-f="off">Офисы</button><button data-f="gar">Оранжерея</button><button data-f="well">Колодец, бой с боссом</button><button data-f="deep">Бассейн, бой с боссом</button><button data-f="pillar">Большой зал, бой с боссом</button></div>
         </div>
         <div class="way" id="wide">
           <h2>Большая карта</h2>

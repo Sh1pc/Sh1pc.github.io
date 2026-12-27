@@ -1,5 +1,5 @@
 {
- "version": "2026.1227.315",
+ "version": "2026.1227.659",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "e996528b712fccc7a99594b786389805259cf8313457e0bb15b9471a2adea12b",
-   "size": 1577183
+   "sha": "14ee00591b79f14dc1697485ca48663da49cdc3517796e849c5f26799bee186b",
+   "size": 1628704
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -117,6 +117,10 @@
   "img/crack.webp": {
    "sha": "4002100fa917e56119c3f2456e2202d9c57be938a74b3c70ada22f6fc49aa757",
    "size": 362964
+  },
+  "img/detail.webp": {
+   "sha": "91d3f5ec0363d218ff73cf0966b5cb02c0a558b1c1030c255ab3e4a3b187a7e3",
+   "size": 460740
   },
   "img/doll.bin": {
    "sha": "532ed42cad730b8296ab3265353c19048dc7b4e113e945b81a676fca0e8d5122",
@@ -231,12 +235,12 @@
    "size": 735510
   },
   "img/lm_mix_amb.webp": {
-   "sha": "85a7ffa8fb40097e22d73799af8af2250cca4fabc5d458cc439d7532ed994749",
-   "size": 672518
+   "sha": "33e4517afc90161e1cfbfbf79db167eabc9607f4c813742f692daa1c8f6e7dfc",
+   "size": 604410
   },
   "img/lm_mix_on.webp": {
-   "sha": "8fc7d9d35158f1374d48918b7fdf2d6d5ce66604d4afe10afdb72a08a7e7fa07",
-   "size": 777436
+   "sha": "46fe2b971504385dacc7f4278db9d99350be58cce72f6fafc901c9be8f895cd0",
+   "size": 732296
   },
   "img/lm_off_amb.webp": {
    "sha": "5238f1c0635b40fb21ed4e801106057d3ca0760ec6eff3e5c045f9f5318fd67f",
@@ -279,16 +283,16 @@
    "size": 8082876
   },
   "img/mix.bin": {
-   "sha": "a1ba4910e0f1b15d191fb54bbc94d466e3965801a28dc1f5c5565d1e32979bfd",
-   "size": 4495352
+   "sha": "5a5aab388acd1c930f240078f3afa6f30f209b0af29c56985fdea347b35196ce",
+   "size": 5559380
   },
   "img/nav.bin": {
    "sha": "56452e94fab434e83fb0b77cbee759f129b17cf89141217d37bcd339ff4eb73d",
    "size": 210452
   },
   "img/navk.bin": {
-   "sha": "302cd92010db7051d238616b9472be8ca0cc378d171d9e5ebf7c1851e08c5c6c",
-   "size": 146055
+   "sha": "2ddd3c90cada66e04a865778b412908cce6f897d6ddcc0acf65ee2b3244a102c",
+   "size": 145173
   },
   "img/off.bin": {
    "sha": "da2194557e84ab8540d0100190986bb21b89f1cbacec500eacf8577bfb9c0aa0",
@@ -467,8 +471,8 @@
    "size": 7042
   },
   "index.html": {
-   "sha": "21360452c447c22b14b1c73da5303f04beba04d7302fc67d20a5821138da3a8b",
-   "size": 4634
+   "sha": "961f1ed849c1fca540a58b139853132510645f94f17abcbcd3a3faf17a766c9a",
+   "size": 4703
   },
   "style.css": {
    "sha": "b64601eb7b52115cabc9aa6aba580f83d6442082b6770ed1e4b40c64708302a2",
