@@ -1,5 +1,5 @@
 {
- "version": "2026.1227.659",
+ "version": "2026.1227.1659",
  "shell": 2,
  "files": {
   "fonts/sofia-sans-condensed-cyrillic-400-normal.woff2": {
@@ -35,8 +35,8 @@
    "size": 15000
   },
   "game.js": {
-   "sha": "14ee00591b79f14dc1697485ca48663da49cdc3517796e849c5f26799bee186b",
-   "size": 1628704
+   "sha": "55ccf3bdc3f812b12b59078600a93229b5c85e9fa3dc42143509bec24c25d5ec",
+   "size": 1697166
   },
   "img/a.webp": {
    "sha": "cbf5131daa5c214b29b4164ff99aa030b126dc1b4dccc46305c6bdf40a707b3b",
@@ -217,6 +217,10 @@
   "img/icon.png": {
    "sha": "2fc21e59f0c884ebfdd58600db3ca3b562bd7d3284cd409bb02f2a06359176cb",
    "size": 38875
+  },
+  "img/kruin.bin": {
+   "sha": "b1f6a7b6fba52a01d20e3e0daef49db9bbb527c9accbe292cc44176d3f5cedf9",
+   "size": 5448939
   },
   "img/level.bin": {
    "sha": "8d49246e8dcb30ad35bfc710002489418e1780f5d473594a9395b97cf18bc62d",
